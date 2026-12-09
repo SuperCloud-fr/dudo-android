@@ -1,3 +1,10 @@
+# Dudo 0.2.0 — bêta 42 : le gobelet mystère
+
+- **Un gobelet de plus** : nouvelle règle facultative (désactivée par défaut). Le gobelet mystère contient autant de dés que le joueur le mieux fourni. Ses dés comptent dans tous les paris et toutes les calzas, mais il ne parie jamais — impossible de le dudo.
+- **Il ne perd que sur le sommet** : quand le dernier marin au plus haut compte descend, le gobelet perd un dé au deal suivant. Il n'en gagne jamais, même après une calza réussie.
+- **Visible partout** : compte affiché sous « dés en jeu », détail de ses dés dans la révélation, réglage dans le setup solo et le lobby du salon (côté hôte, suivi par les invités et après une reprise).
+- **Règles à jour** : le gobelet mystère a sa section dans l'écran des règles.
+
 # Dudo 0.2.0 — bêta 41 : la salsa, hors tour
 
 - **Salsa** : nouvelle règle facultative (désactivée par défaut). N'importe quel pirate encore à flot peut surenchérir sans attendre son tour ; si personne ne se décide, le joueur suivant dans l'ordre doit parler. Le dudo et la calza restent réservés au pirate qui a la parole.

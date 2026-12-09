@@ -217,6 +217,30 @@ class _GameScreenState extends State<GameScreen> {
                     letterSpacing: 0.5,
                   ),
                 ),
+                if (_controller.mysteryCupEnabled &&
+                    _controller.mysteryDiceCount > 0) ...[
+                  const SizedBox(height: 2),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.no_drinks_outlined,
+                        size: 11,
+                        color: AppColors.brassDim,
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        l10n.gameMysteryCup(_controller.mysteryDiceCount),
+                        key: const ValueKey('mystery-cup'),
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AppColors.brass,
+                          fontSize: 10,
+                          letterSpacing: 0.4,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -578,6 +602,9 @@ class _GameScreenState extends State<GameScreen> {
           outcome: outcome,
           palifico: _controller.palifico,
           players: _controller.players,
+          mysteryDice: _controller.mysteryCupEnabled
+              ? _controller.mysteryDice
+              : const <int>[],
           applied: applied,
           onContinue: applied
               ? _controller.nextRound

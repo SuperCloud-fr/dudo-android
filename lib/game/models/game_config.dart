@@ -84,6 +84,7 @@ class GameConfig {
     this.difficulty = BotDifficulty.flibustier,
     this.calzaEnabled = true,
     this.salsaEnabled = false,
+    this.mysteryCupEnabled = false,
   }) : assert(opponentCount >= 1 && opponentCount <= 5);
 
   final int opponentCount;
@@ -93,6 +94,11 @@ class GameConfig {
   /// Salsa: any live sailor may raise out of turn; dudo and calza stay
   /// with the obligated seat.
   final bool salsaEnabled;
+
+  /// Mystery cup: an extra cup holding as many dice as the best-supplied
+  /// live sailor. It never bids and only loses a die when the last sailor
+  /// at the top count drops below it.
+  final bool mysteryCupEnabled;
 
   int get playerCount => opponentCount + 1;
 }

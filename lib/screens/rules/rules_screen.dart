@@ -159,12 +159,17 @@ class RulesScreen extends StatelessWidget {
                               ),
                               _RuleSection(
                                 number: 8,
+                                title: l10n.rulesMysteryTitle,
+                                child: Text(l10n.rulesMysteryBody),
+                              ),
+                              _RuleSection(
+                                number: 9,
                                 title: l10n.rulesEndTitle,
                                 child: Text(l10n.rulesEndBody),
                               ),
 
                               _RuleSection(
-                                number: 9,
+                                number: 10,
                                 title: l10n.rulesPalificoTitle,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,

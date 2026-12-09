@@ -134,6 +134,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Anyone may raise out of turn. If nobody speaks, the next player must. This rule is optional.';
 
   @override
+  String get setupMysteryTitle => 'Mystery cup';
+
+  @override
+  String get setupMysteryHint =>
+      'One more cup, holding as many dice as the best-supplied player. It never bids and only loses a die when that sailor drops. This rule is optional.';
+
+  @override
   String get gameQuitTable => 'Leave the table';
 
   @override
@@ -144,6 +151,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String gameDiceInPlay(int count) {
     return '$count dice in play';
+  }
+
+  @override
+  String gameMysteryCup(int count) {
+    return '$count dice in the mystery cup';
   }
 
   @override
@@ -592,6 +604,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get revealRoleWaiter => 'watched';
+
+  @override
+  String get revealMysteryCup => 'Mystery cup';
 
   @override
   String get overWonSection => 'You won';
@@ -1123,6 +1138,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rulesSalsaBody =>
       'With salsa, anyone may raise at any time, without waiting for their turn. If nobody speaks up, the next player in order must speak. Dudo and calza stay with the player who has the floor.';
+
+  @override
+  String get rulesMysteryTitle => 'The mystery cup';
+
+  @override
+  String get rulesMysteryBody =>
+      'One extra cup joins the table, holding as many dice as the best-supplied player. Its dice count in every bid and every calza, but it never bids, so it can never be dudo\'d. It only loses a die once the last sailor at that count drops, and it never gains one.';
 
   @override
   String get rulesEndTitle => 'Last pirate standing';

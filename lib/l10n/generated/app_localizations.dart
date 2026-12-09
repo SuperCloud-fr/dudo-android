@@ -308,6 +308,18 @@ abstract class AppLocalizations {
   /// **'N\'importe qui peut surenchérir hors tour. Si personne ne parle, le joueur suivant doit parler. Cette règle est facultative.'**
   String get setupSalsaHint;
 
+  /// No description provided for @setupMysteryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gobelet mystère'**
+  String get setupMysteryTitle;
+
+  /// No description provided for @setupMysteryHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un gobelet de plus, avec autant de dés que le joueur le mieux fourni. Il ne parie jamais et ne perd un dé que lorsque ce marin descend. Cette règle est facultative.'**
+  String get setupMysteryHint;
+
   /// No description provided for @gameQuitTable.
   ///
   /// In fr, this message translates to:
@@ -325,6 +337,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count} dés en jeu'**
   String gameDiceInPlay(int count);
+
+  /// No description provided for @gameMysteryCup.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} dés au gobelet mystère'**
+  String gameMysteryCup(int count);
 
   /// No description provided for @gameOpenJournal.
   ///
@@ -997,6 +1015,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'a attendu'**
   String get revealRoleWaiter;
+
+  /// No description provided for @revealMysteryCup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gobelet mystère'**
+  String get revealMysteryCup;
 
   /// No description provided for @overWonSection.
   ///
@@ -1843,6 +1867,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Avec la salsa, n\'importe qui peut surenchérir n\'importe quand, sans attendre son tour. Si personne ne se décide, le joueur suivant dans l\'ordre doit parler. Le dudo et la calza restent réservés au joueur qui a la parole.'**
   String get rulesSalsaBody;
+
+  /// No description provided for @rulesMysteryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le gobelet mystère'**
+  String get rulesMysteryTitle;
+
+  /// No description provided for @rulesMysteryBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un gobelet de plus rejoint la table, avec autant de dés que le joueur le mieux fourni. Ses dés comptent dans tous les paris et toutes les calzas, mais il ne parie jamais : on ne peut donc pas le dudo. Il ne perd un dé que lorsque le dernier marin à ce nombre de dés descend, et il n\'en gagne jamais.'**
+  String get rulesMysteryBody;
 
   /// No description provided for @rulesEndTitle.
   ///

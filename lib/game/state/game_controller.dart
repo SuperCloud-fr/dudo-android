@@ -131,6 +131,13 @@ class GameController extends ChangeNotifier {
   int round = 0;
   bool palifico = false;
 
+  /// Mystery cup (optional house rule): extra hidden dice that count in every
+  /// bid and every challenge, but never bid. The cup holds as many dice as
+  /// the best-supplied live sailor, and only shrinks when that top count
+  /// itself drops (a gain never feeds it, a mere tie never drains it).
+  int mysteryDiceCount = 0;
+  List<int> mysteryDice = const <int>[];
+
   /// Set when a live seat reaches one die this round; the next round is
   /// palifico, and only that one (a seat sitting at one die after its
   /// palifico round plays with normal rules again).
@@ -180,6 +187,8 @@ class GameController extends ChangeNotifier {
   bool get canHumanCalza => canHumanChallenge && config.calzaEnabled;
   bool get hasBid => currentBid != null;
 
+  bool get mysteryCupEnabled => config.mysteryCupEnabled;
+
   /// True when this phone may send a bid right now. Salsa opens raising to
   /// every live seat; dudo and calza keep the obligated seat.
   bool get salsaEnabled => config.salsaEnabled;
@@ -190,12 +199,18 @@ class GameController extends ChangeNotifier {
       defaultHumanBid != null;
 
   int get totalDice {
-    var total = 0;
+    var total = mysteryDiceCount;
     for (final player in players) {
       if (player.isAlive) total += player.diceCount;
     }
     return total;
   }
+
+  /// Wish of the best-supplied live sailor: the mystery cup mirrors it.
+  int get topDiceCount => players.fold(
+    0,
+    (top, player) => player.diceCount > top ? player.diceCount : top,
+  );
 
   List<Bid> get humanLegalBids => PerudoRules.legalBids(
     previous: currentBid,
@@ -287,6 +302,14 @@ class GameController extends ChangeNotifier {
     phase = GamePhase.peek;
     palifico = _palificoPending;
     _palificoPending = false;
+    if (mysteryCupEnabled) {
+      // Mirrors the best-supplied sailor; it never gains, so a calza bump
+      // never feeds it, and it drops at the deal after the top count falls.
+      final top = topDiceCount;
+      mysteryDiceCount = mysteryDiceCount == 0 ? top : min(mysteryDiceCount, top);
+    } else {
+      mysteryDiceCount = 0;
+    }
     for (final player in players) {
       if (player.isAlive) {
         player.roll(nextDie);
@@ -295,6 +318,9 @@ class GameController extends ChangeNotifier {
         player.dice = const <int>[];
       }
     }
+    // Rolled after every seat, so the seed replay stays in lockstep: the
+    // mystery dice always come last in the sequence, like on the mirrors.
+    mysteryDice = List<int>.generate(mysteryDiceCount, (_) => nextDie());
     currentPlayer = _firstAliveFrom(starterSeat);
     starter = currentPlayer;
     _nextStarter = currentPlayer;
@@ -475,6 +501,8 @@ class GameController extends ChangeNotifier {
     for (final player in players) {
       if (player.isAlive) allDice.addAll(player.dice);
     }
+    // The mystery cup's dice are on the table like everyone else's.
+    allDice.addAll(mysteryDice);
     final actual = PerudoRules.countForFace(
       allDice,
       bid.face,
@@ -823,6 +851,7 @@ class GameController extends ChangeNotifier {
     // the re-roll the second snapshot would wipe the first one's dice and
     // leave the guest staring at the empty-tray placeholder (five pacos),
     // which is exactly what happened on the phones.
+    mysteryDiceCount = (snapshot['mysteryDice'] as num?)?.toInt() ?? 0;
     final seedRaw = snapshot['seed'];
     if (seedRaw is num) {
       _deriveDice(
@@ -830,6 +859,7 @@ class GameController extends ChangeNotifier {
         salonDiceCounts: diceCounts,
         salonRollOrder: salonRollOrder,
         salonStart: mySeat,
+        mysteryCount: mysteryDiceCount,
       );
     }
 
@@ -883,13 +913,15 @@ class GameController extends ChangeNotifier {
   }
 
   /// Rolls every seat's dice in SNAPSHOT order (the host's engine seats),
-  /// then assigns each roll to the re-based local seat. Values are kept
-  /// for the reveal overlays; the UI only ever shows "my" dice.
+  /// then the mystery cup, and assigns each roll to the re-based local seat.
+  /// Values are kept for the reveal overlays; the UI only ever shows "my"
+  /// dice.
   void _deriveDice(
     int seed, {
     required List<int> salonDiceCounts,
     required List<int> salonRollOrder,
     required int salonStart,
+    int mysteryCount = 0,
   }) {
     final rolling = Random(seed);
     final diceBySalonSeat = List<List<int>?>.filled(
@@ -905,6 +937,12 @@ class GameController extends ChangeNotifier {
         (_) => 1 + rolling.nextInt(6),
       );
     }
+    // The host rolls its mystery cup last: same seed, same tail.
+    final mystery = List<int>.generate(
+      mysteryCount,
+      (_) => 1 + rolling.nextInt(6),
+    );
+    mysteryDice = mystery;
     for (var local = 0; local < players.length; local++) {
       final salonSeat = (local + salonStart) % players.length;
       players[local].dice = List<int>.of(

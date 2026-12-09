@@ -135,6 +135,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'N\'importe qui peut surenchérir hors tour. Si personne ne parle, le joueur suivant doit parler. Cette règle est facultative.';
 
   @override
+  String get setupMysteryTitle => 'Gobelet mystère';
+
+  @override
+  String get setupMysteryHint =>
+      'Un gobelet de plus, avec autant de dés que le joueur le mieux fourni. Il ne parie jamais et ne perd un dé que lorsque ce marin descend. Cette règle est facultative.';
+
+  @override
   String get gameQuitTable => 'Quitter la table';
 
   @override
@@ -145,6 +152,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String gameDiceInPlay(int count) {
     return '$count dés en jeu';
+  }
+
+  @override
+  String gameMysteryCup(int count) {
+    return '$count dés au gobelet mystère';
   }
 
   @override
@@ -597,6 +609,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get revealRoleWaiter => 'a attendu';
+
+  @override
+  String get revealMysteryCup => 'Gobelet mystère';
 
   @override
   String get overWonSection => 'Tu as gagné';
@@ -1128,6 +1143,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rulesSalsaBody =>
       'Avec la salsa, n\'importe qui peut surenchérir n\'importe quand, sans attendre son tour. Si personne ne se décide, le joueur suivant dans l\'ordre doit parler. Le dudo et la calza restent réservés au joueur qui a la parole.';
+
+  @override
+  String get rulesMysteryTitle => 'Le gobelet mystère';
+
+  @override
+  String get rulesMysteryBody =>
+      'Un gobelet de plus rejoint la table, avec autant de dés que le joueur le mieux fourni. Ses dés comptent dans tous les paris et toutes les calzas, mais il ne parie jamais : on ne peut donc pas le dudo. Il ne perd un dé que lorsque le dernier marin à ce nombre de dés descend, et il n\'en gagne jamais.';
 
   @override
   String get rulesEndTitle => 'Dernier pirate debout';

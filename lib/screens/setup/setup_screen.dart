@@ -26,6 +26,7 @@ class _SetupScreenState extends State<SetupScreen> {
   BotDifficulty _difficulty = BotDifficulty.flibustier;
   bool _calza = true;
   bool _salsa = false;
+  bool _mysteryCup = false;
 
   void _setOpponents(int value) {
     final next = value.clamp(1, 5);
@@ -42,6 +43,7 @@ class _SetupScreenState extends State<SetupScreen> {
             difficulty: _difficulty,
             calzaEnabled: _calza,
             salsaEnabled: _salsa,
+            mysteryCupEnabled: _mysteryCup,
           ),
         ),
       ),
@@ -127,6 +129,16 @@ class _SetupScreenState extends State<SetupScreen> {
                                 value: _salsa,
                                 onChanged: (value) {
                                   setState(() => _salsa = value);
+                                },
+                              ),
+                              const SizedBox(height: 8),
+                              RuleToggleCard(
+                                icon: Icons.no_drinks_outlined,
+                                title: l10n.setupMysteryTitle,
+                                hint: l10n.setupMysteryHint,
+                                value: _mysteryCup,
+                                onChanged: (value) {
+                                  setState(() => _mysteryCup = value);
                                 },
                               ),
                               const SizedBox(height: 24),

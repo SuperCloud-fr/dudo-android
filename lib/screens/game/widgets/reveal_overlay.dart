@@ -20,12 +20,16 @@ class RevealOverlay extends StatefulWidget {
     required this.players,
     required this.applied,
     required this.onContinue,
+    this.mysteryDice = const <int>[],
     this.chatAction,
   });
 
   final ChallengeOutcome outcome;
   final bool palifico;
   final List<Player> players;
+
+  /// Dice behind the mystery cup; empty when the house rule is off.
+  final List<int> mysteryDice;
   final bool applied;
   final VoidCallback onContinue;
   final Widget? chatAction;
@@ -322,19 +326,33 @@ class _RevealOverlayState extends State<RevealOverlay>
     final alive = widget.players
         .where((player) => player.dice.isNotEmpty)
         .toList(growable: false);
+    final rows = <Player>[
+      ...alive,
+      if (widget.mysteryDice.isNotEmpty)
+        Player(
+          seat: -1,
+          name: AppLocalizations.of(context)!.revealMysteryCup,
+          isHuman: false,
+          sigil: 0,
+          accent: 0,
+          nerve: 0,
+          diceCount: widget.mysteryDice.length,
+          dice: widget.mysteryDice,
+        ),
+    ];
     return [
-      for (var index = 0; index < alive.length; index++)
+      for (var index = 0; index < rows.length; index++)
         _DiceRow(
-          player: alive[index],
+          player: rows[index],
           face: face,
           palifico: widget.palifico,
           matches: PerudoRules.countForFace(
-            alive[index].dice,
+            rows[index].dice,
             face,
             palifico: widget.palifico,
           ),
-          isBidder: alive[index].seat == outcome.bidderSeat,
-          isCaller: alive[index].seat == outcome.callerSeat,
+          isBidder: rows[index].seat == outcome.bidderSeat,
+          isCaller: rows[index].seat == outcome.callerSeat,
           animation: _rowAnimation(index),
         ),
     ];

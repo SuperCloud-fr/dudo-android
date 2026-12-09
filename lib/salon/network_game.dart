@@ -38,6 +38,8 @@ Map<String, dynamic> snapshotOf(
     'v': networkSnapshotVersion,
     'difficulty': controller.config.difficulty.name,
     'salsa': controller.salsaEnabled,
+    'mystery': controller.mysteryCupEnabled,
+    'mysteryDice': controller.mysteryDiceCount,
     'round': controller.round,
     'phase': controller.phase.name,
     'palifico': controller.palifico,
@@ -150,6 +152,7 @@ class HostGameRelay {
             calzaEnabled: calzaEnabled,
             // A takeover resumes the rules the table already plays.
             salsaEnabled: initialSnapshot?['salsa'] == true,
+            mysteryCupEnabled: initialSnapshot?['mystery'] == true,
           ),
       tableNames: [
         for (var engine = 0; engine < count; engine++)
@@ -373,6 +376,12 @@ class GuestGameController extends GameController {
   @override
   bool get salsaEnabled => _salsaFromHost ?? super.salsaEnabled;
 
+  /// Mystery cup as the host plays it: the cup's dice land through
+  /// [applySnapshotPayload], its presence through the same snapshots.
+  bool? _mysteryFromHost;
+  @override
+  bool get mysteryCupEnabled => _mysteryFromHost ?? super.mysteryCupEnabled;
+
   @override
   bool get canHumanBid => !spectatorView && super.canHumanBid;
 
@@ -413,6 +422,8 @@ class GuestGameController extends GameController {
     debugSnapshotCount++;
     final salsaRaw = snapshot['salsa'];
     if (salsaRaw is bool) _salsaFromHost = salsaRaw;
+    final mysteryRaw = snapshot['mystery'];
+    if (mysteryRaw is bool) _mysteryFromHost = mysteryRaw;
     // Spectator: no "me" — the snapshot order is kept as-is. With mySeat
     // at 0 every modulo below collapses to the identity mapping, so the
     // same code paths serve both modes.

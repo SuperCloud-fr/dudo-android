@@ -390,6 +390,7 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
   bool _starting = false;
   BotDifficulty _botDifficulty = BotDifficulty.flibustier;
   bool _salsa = false;
+  bool _mysteryCup = false;
   Timer? _hostGoneNotice;
   Timer? _hostGoneFold;
   bool _hostGoneNoticeShown = false;
@@ -640,6 +641,15 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
                                     setState(() => _salsa = value),
                               ),
                               const SizedBox(height: 8),
+                              RuleToggleCard(
+                                icon: Icons.no_drinks_outlined,
+                                title: l10n.setupMysteryTitle,
+                                hint: l10n.setupMysteryHint,
+                                value: _mysteryCup,
+                                onChanged: (value) =>
+                                    setState(() => _mysteryCup = value),
+                              ),
+                              const SizedBox(height: 8),
                             ],
                             if (isHost)
                               TavernButton(
@@ -813,6 +823,9 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
           difficulty: _botDifficulty,
           // A takeover resumes the rules the table already plays.
           salsaEnabled: restoring ? snapshot['salsa'] == true : _salsa,
+          mysteryCupEnabled: restoring
+              ? snapshot['mystery'] == true
+              : _mysteryCup,
         ),
         botSeats: botSeats,
         // Deal the seats every game: the host may sit anywhere.
