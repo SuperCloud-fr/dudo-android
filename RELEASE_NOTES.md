@@ -1,3 +1,10 @@
+# Dudo 0.2.0 — bêta 41 : la salsa, hors tour
+
+- **Salsa** : nouvelle règle facultative (désactivée par défaut). N'importe quel pirate encore à flot peut surenchérir sans attendre son tour ; si personne ne se décide, le joueur suivant dans l'ordre doit parler. Le dudo et la calza restent réservés au pirate qui a la parole.
+- **Un seul interrupteur par règle** : l'écran de partie solo et le lobby du salon (côté hôte) proposent le réglage ; les invités suivent automatiquement les règles de l'hôte, y compris après une reprise en cours de partie.
+- **La table le dit** : quand tu peux surenchérir hors tour, le bandeau affiche « Salsa : tu peux surenchérir hors tour » et les boutons dudo/calza disparaissent — ils appartiennent au pirate qui a la parole.
+- **Règles à jour** : la salsa a sa section dans l'écran des règles.
+
 # Dudo 0.2.0 — bêta 40 : un code inconnu le dit clairement
 
 - **« Ce salon n'existe pas » au lieu de « injoignable »** : rejoindre un code jamais ouvert (faute de frappe, code périmé) affichait une erreur réseau et laissait croire à une panne. Le serveur expose désormais l'état public du salon ; quand aucun salon ne répond à ce code, l'app répond net : « Aucun salon n'existe avec ce code. Vérifie-le. » Réseau réellement coupé ou réponse illisible : le message d'avant reste, aucune fausse accusation.

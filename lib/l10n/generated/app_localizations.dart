@@ -296,6 +296,18 @@ abstract class AppLocalizations {
   /// **'Annonce le compte exact pour gagner un dé (cinq maximum). Cette règle est facultative.'**
   String get setupCalzaHint;
 
+  /// No description provided for @setupSalsaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salsa autorisée'**
+  String get setupSalsaTitle;
+
+  /// No description provided for @setupSalsaHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'N\'importe qui peut surenchérir hors tour. Si personne ne parle, le joueur suivant doit parler. Cette règle est facultative.'**
+  String get setupSalsaHint;
+
   /// No description provided for @gameQuitTable.
   ///
   /// In fr, this message translates to:
@@ -337,6 +349,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'À toi de jouer.'**
   String get gameYourTurnPrompt;
+
+  /// No description provided for @gameSalsaPrompt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salsa : tu peux surenchérir hors tour.'**
+  String get gameSalsaPrompt;
 
   /// No description provided for @gameCalzaAsk.
   ///
@@ -1813,6 +1831,18 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Si le compte est exact, tu gagnes un dé, jusqu\'à cinq. Sinon, tu en perds un. La calza peut être désactivée avant la partie.'**
   String get rulesCalzaAllOrNothingBody;
+
+  /// No description provided for @rulesSalsaTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La salsa, hors tour'**
+  String get rulesSalsaTitle;
+
+  /// No description provided for @rulesSalsaBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avec la salsa, n\'importe qui peut surenchérir n\'importe quand, sans attendre son tour. Si personne ne se décide, le joueur suivant dans l\'ordre doit parler. Le dudo et la calza restent réservés au joueur qui a la parole.'**
+  String get rulesSalsaBody;
 
   /// No description provided for @rulesEndTitle.
   ///

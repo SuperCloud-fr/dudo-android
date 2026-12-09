@@ -374,12 +374,16 @@ class _GameScreenState extends State<GameScreen> {
     final l10n = AppLocalizations.of(context)!;
     final phase = _controller.phase;
     final humanTurn = _controller.isHumanTurn;
+    // Salsa lets this phone raise while somebody else holds the turn; the
+    // dudo/calza buttons stay hidden then — those belong to the obligated seat.
+    final canBid = _controller.canHumanBid;
 
     Widget content;
-    if (phase == GamePhase.bidding && humanTurn) {
+    if (phase == GamePhase.bidding && (humanTurn || canBid)) {
       final canChallenge = _controller.canHumanChallenge;
-      final bidPossible = _controller.defaultHumanBid != null;
-      final prompt = !canChallenge
+      final prompt = !humanTurn
+          ? l10n.gameSalsaPrompt
+          : !canChallenge
           ? l10n.gameOpenPrompt
           : l10n.gameYourTurnPrompt;
       content = Column(
@@ -405,7 +409,7 @@ class _GameScreenState extends State<GameScreen> {
           ),
           Row(
             children: [
-              if (widget.config.calzaEnabled) ...[
+              if (humanTurn && widget.config.calzaEnabled) ...[
                 Expanded(
                   flex: 3,
                   child: TavernButton(
@@ -418,24 +422,28 @@ class _GameScreenState extends State<GameScreen> {
                 ),
                 const SizedBox(width: 8),
               ],
-              Expanded(
-                flex: 4,
-                child: TavernButton(
-                  label: l10n.gameDudoCall,
-                  icon: Icons.front_hand_outlined,
-                  tone: TavernButtonTone.blood,
-                  compact: true,
-                  onPressed: canChallenge ? _confirmDudo : null,
+              if (humanTurn) ...[
+                Expanded(
+                  flex: 4,
+                  child: TavernButton(
+                    label: l10n.gameDudoCall,
+                    icon: Icons.front_hand_outlined,
+                    tone: TavernButtonTone.blood,
+                    compact: true,
+                    onPressed: canChallenge ? _confirmDudo : null,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
+                const SizedBox(width: 8),
+              ],
               Expanded(
                 flex: 5,
                 child: TavernButton(
-                  label: canChallenge ? l10n.gameRaise : l10n.gameOpenBid,
+                  label: _controller.hasBid
+                      ? l10n.gameRaise
+                      : l10n.gameOpenBid,
                   icon: Icons.trending_up,
                   compact: true,
-                  onPressed: bidPossible ? _showBidSheet : null,
+                  onPressed: canBid ? _showBidSheet : null,
                 ),
               ),
             ],

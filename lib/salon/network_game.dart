@@ -37,6 +37,7 @@ Map<String, dynamic> snapshotOf(
   return <String, dynamic>{
     'v': networkSnapshotVersion,
     'difficulty': controller.config.difficulty.name,
+    'salsa': controller.salsaEnabled,
     'round': controller.round,
     'phase': controller.phase.name,
     'palifico': controller.palifico,
@@ -147,6 +148,8 @@ class HostGameRelay {
           GameConfig(
             opponentCount: names.length - 1,
             calzaEnabled: calzaEnabled,
+            // A takeover resumes the rules the table already plays.
+            salsaEnabled: initialSnapshot?['salsa'] == true,
           ),
       tableNames: [
         for (var engine = 0; engine < count; engine++)
@@ -364,6 +367,15 @@ class GuestGameController extends GameController {
   @override
   bool get isHumanTurn => !spectatorView && super.isHumanTurn;
 
+  /// Salsa as the host plays it: adopted from the snapshots, so every
+  /// guest's raise button matches the authoritative engine.
+  bool? _salsaFromHost;
+  @override
+  bool get salsaEnabled => _salsaFromHost ?? super.salsaEnabled;
+
+  @override
+  bool get canHumanBid => !spectatorView && super.canHumanBid;
+
   /// Diagnostics for the field investigations during live rehearsals:
   /// the seed the mirror last applied, and how many snapshots arrived
   /// with no seed at all.
@@ -399,6 +411,8 @@ class GuestGameController extends GameController {
     final salonPlayers = snapshot['players'] as List<dynamic>? ?? const [];
     if (salonPlayers.isEmpty) return;
     debugSnapshotCount++;
+    final salsaRaw = snapshot['salsa'];
+    if (salsaRaw is bool) _salsaFromHost = salsaRaw;
     // Spectator: no "me" — the snapshot order is kept as-is. With mySeat
     // at 0 every modulo below collapses to the identity mapping, so the
     // same code paths serve both modes.
@@ -432,7 +446,7 @@ class GuestGameController extends GameController {
 
   @override
   bool submitHumanBid(Bid bid) {
-    if (!isHumanTurn) return false;
+    if (!canHumanBid) return false;
     _session.sendGame(<String, dynamic>{
       'kind': 'bid',
       'quantity': bid.quantity,

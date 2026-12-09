@@ -9,6 +9,7 @@ import '../../core/widgets/tavern_background.dart';
 import '../../core/widgets/tavern_button.dart';
 import '../../game/models/game_config.dart';
 import '../../game/widgets/bot_difficulty_option.dart';
+import '../../game/widgets/rule_toggle_card.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../game/game_screen.dart';
 import '../rules/rules_screen.dart';
@@ -24,6 +25,7 @@ class _SetupScreenState extends State<SetupScreen> {
   int _opponents = 3;
   BotDifficulty _difficulty = BotDifficulty.flibustier;
   bool _calza = true;
+  bool _salsa = false;
 
   void _setOpponents(int value) {
     final next = value.clamp(1, 5);
@@ -39,6 +41,7 @@ class _SetupScreenState extends State<SetupScreen> {
             opponentCount: _opponents,
             difficulty: _difficulty,
             calzaEnabled: _calza,
+            salsaEnabled: _salsa,
           ),
         ),
       ),
@@ -107,10 +110,23 @@ class _SetupScreenState extends State<SetupScreen> {
                                   ),
                                 ),
                               const SizedBox(height: 12),
-                              _CalzaCard(
+                              RuleToggleCard(
+                                icon: Icons.gps_fixed,
+                                title: l10n.setupCalzaTitle,
+                                hint: l10n.setupCalzaHint,
                                 value: _calza,
                                 onChanged: (value) {
                                   setState(() => _calza = value);
+                                },
+                              ),
+                              const SizedBox(height: 8),
+                              RuleToggleCard(
+                                icon: Icons.graphic_eq,
+                                title: l10n.setupSalsaTitle,
+                                hint: l10n.setupSalsaHint,
+                                value: _salsa,
+                                onChanged: (value) {
+                                  setState(() => _salsa = value);
                                 },
                               ),
                               const SizedBox(height: 24),
@@ -399,49 +415,3 @@ class _CountButton extends StatelessWidget {
   }
 }
 
-class _CalzaCard extends StatelessWidget {
-  const _CalzaCard({required this.value, required this.onChanged});
-
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    return Container(
-      padding: const EdgeInsets.fromLTRB(14, 8, 10, 8),
-      decoration: BoxDecoration(
-        color: AppColors.leatherDeep.withValues(alpha: 0.55),
-        borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: AppColors.grain),
-      ),
-      child: Row(
-        children: [
-          Icon(Icons.gps_fixed, size: 20, color: AppColors.brass),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.setupCalzaTitle,
-                  style: Theme.of(context).textTheme.titleSmall
-                      ?.copyWith(color: AppColors.parchment, fontSize: 14),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  l10n.setupCalzaHint,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AppColors.parchmentMuted,
-                    fontSize: 11.5,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          Switch(value: value, onChanged: onChanged),
-        ],
-      ),
-    );
-  }
-}

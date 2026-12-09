@@ -180,6 +180,15 @@ class GameController extends ChangeNotifier {
   bool get canHumanCalza => canHumanChallenge && config.calzaEnabled;
   bool get hasBid => currentBid != null;
 
+  /// True when this phone may send a bid right now. Salsa opens raising to
+  /// every live seat; dudo and calza keep the obligated seat.
+  bool get salsaEnabled => config.salsaEnabled;
+  bool get canHumanBid =>
+      phase == GamePhase.bidding &&
+      human.isAlive &&
+      (isHumanTurn || salsaEnabled) &&
+      defaultHumanBid != null;
+
   int get totalDice {
     var total = 0;
     for (final player in players) {
@@ -302,8 +311,8 @@ class GameController extends ChangeNotifier {
   }
 
   bool submitHumanBid(Bid bid) {
-    if (!isHumanTurn) return false;
-    return _placeBid(bid.copyWith(playerSeat: humanSeat));
+    if (!canHumanBid) return false;
+    return _placeBid(bid, seat: humanSeat);
   }
 
   bool callHumanDudo() {
@@ -324,8 +333,13 @@ class GameController extends ChangeNotifier {
   // saloon-shaped outcome is broadcast back as a snapshot.
 
   bool seatBid(int seat, Bid bid) {
-    if (seat != currentPlayer || phase != GamePhase.bidding) return false;
-    return _placeBid(bid.copyWith(playerSeat: seat));
+    if (phase != GamePhase.bidding) return false;
+    if (seat < 0 || seat >= players.length || !players[seat].isAlive) {
+      return false;
+    }
+    // Salsa: any live seat may raise; without it only the obligated one.
+    if (seat != currentPlayer && !salsaEnabled) return false;
+    return _placeBid(bid, seat: seat);
   }
 
   bool seatDudo(int seat) {
@@ -355,9 +369,13 @@ class GameController extends ChangeNotifier {
     return true;
   }
 
-  bool _placeBid(Bid bid) {
+  bool _placeBid(Bid bid, {int? seat}) {
     if (phase != GamePhase.bidding) return false;
-    final normalized = bid.copyWith(playerSeat: currentPlayer);
+    final bidder = seat ?? currentPlayer;
+    if (bidder < 0 || bidder >= players.length || !players[bidder].isAlive) {
+      return false;
+    }
+    final normalized = bid.copyWith(playerSeat: bidder);
     final legal = PerudoRules.isLegalRaise(
       previous: currentBid,
       next: normalized,
@@ -370,18 +388,25 @@ class GameController extends ChangeNotifier {
     journal.add(
       TableEvent(
         round: round,
-        playerSeat: currentPlayer,
+        playerSeat: bidder,
         kind: TableEventKind.bid,
         bid: normalized,
       ),
     );
-    _advanceTurn();
+    // The obligation follows the sailor who just spoke: a Salsa preemption
+    // hands the next natural seat the job of answering if nobody jumps in.
+    _advanceTurnFrom(bidder);
     return true;
   }
 
   void _advanceTurn() {
     if (phase != GamePhase.bidding) return;
-    currentPlayer = _nextAliveFrom(currentPlayer);
+    _advanceTurnFrom(currentPlayer);
+  }
+
+  void _advanceTurnFrom(int seat) {
+    if (phase != GamePhase.bidding) return;
+    currentPlayer = _nextAliveFrom(seat);
     _notify();
   }
 

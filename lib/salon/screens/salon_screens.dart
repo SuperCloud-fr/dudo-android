@@ -10,6 +10,7 @@ import '../../core/widgets/tavern_background.dart';
 import '../../core/widgets/tavern_button.dart';
 import '../../game/models/game_config.dart';
 import '../../game/widgets/bot_difficulty_option.dart';
+import '../../game/widgets/rule_toggle_card.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../screens/game/game_screen.dart';
 import '../network_game.dart';
@@ -388,6 +389,7 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
   bool _tableOpened = false;
   bool _starting = false;
   BotDifficulty _botDifficulty = BotDifficulty.flibustier;
+  bool _salsa = false;
   Timer? _hostGoneNotice;
   Timer? _hostGoneFold;
   bool _hostGoneNoticeShown = false;
@@ -629,6 +631,15 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
                                   ),
                                 ),
                               const SizedBox(height: 8),
+                              RuleToggleCard(
+                                icon: Icons.graphic_eq,
+                                title: l10n.setupSalsaTitle,
+                                hint: l10n.setupSalsaHint,
+                                value: _salsa,
+                                onChanged: (value) =>
+                                    setState(() => _salsa = value),
+                              ),
+                              const SizedBox(height: 8),
                             ],
                             if (isHost)
                               TavernButton(
@@ -800,6 +811,8 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
         config: GameConfig(
           opponentCount: tableNames.length - 1,
           difficulty: _botDifficulty,
+          // A takeover resumes the rules the table already plays.
+          salsaEnabled: restoring ? snapshot['salsa'] == true : _salsa,
         ),
         botSeats: botSeats,
         // Deal the seats every game: the host may sit anywhere.

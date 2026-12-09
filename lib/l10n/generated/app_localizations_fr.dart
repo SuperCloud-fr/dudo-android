@@ -128,6 +128,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Annonce le compte exact pour gagner un dé (cinq maximum). Cette règle est facultative.';
 
   @override
+  String get setupSalsaTitle => 'Salsa autorisée';
+
+  @override
+  String get setupSalsaHint =>
+      'N\'importe qui peut surenchérir hors tour. Si personne ne parle, le joueur suivant doit parler. Cette règle est facultative.';
+
+  @override
   String get gameQuitTable => 'Quitter la table';
 
   @override
@@ -151,6 +158,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get gameYourTurnPrompt => 'À toi de jouer.';
+
+  @override
+  String get gameSalsaPrompt => 'Salsa : tu peux surenchérir hors tour.';
 
   @override
   String get gameCalzaAsk => 'CALZA';
@@ -1111,6 +1121,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get rulesCalzaAllOrNothingBody =>
       'Si le compte est exact, tu gagnes un dé, jusqu\'à cinq. Sinon, tu en perds un. La calza peut être désactivée avant la partie.';
+
+  @override
+  String get rulesSalsaTitle => 'La salsa, hors tour';
+
+  @override
+  String get rulesSalsaBody =>
+      'Avec la salsa, n\'importe qui peut surenchérir n\'importe quand, sans attendre son tour. Si personne ne se décide, le joueur suivant dans l\'ordre doit parler. Le dudo et la calza restent réservés au joueur qui a la parole.';
 
   @override
   String get rulesEndTitle => 'Dernier pirate debout';

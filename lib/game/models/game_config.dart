@@ -83,11 +83,16 @@ class GameConfig {
     this.opponentCount = 3,
     this.difficulty = BotDifficulty.flibustier,
     this.calzaEnabled = true,
+    this.salsaEnabled = false,
   }) : assert(opponentCount >= 1 && opponentCount <= 5);
 
   final int opponentCount;
   final BotDifficulty difficulty;
   final bool calzaEnabled;
+
+  /// Salsa: any live sailor may raise out of turn; dudo and calza stay
+  /// with the obligated seat.
+  final bool salsaEnabled;
 
   int get playerCount => opponentCount + 1;
 }

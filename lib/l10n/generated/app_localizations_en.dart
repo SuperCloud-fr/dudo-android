@@ -127,6 +127,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Call the exact count to gain a die (up to five). This rule is optional.';
 
   @override
+  String get setupSalsaTitle => 'Salsa allowed';
+
+  @override
+  String get setupSalsaHint =>
+      'Anyone may raise out of turn. If nobody speaks, the next player must. This rule is optional.';
+
+  @override
   String get gameQuitTable => 'Leave the table';
 
   @override
@@ -150,6 +157,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gameYourTurnPrompt => 'Your turn to play.';
+
+  @override
+  String get gameSalsaPrompt => 'Salsa: you may raise out of turn.';
 
   @override
   String get gameCalzaAsk => 'CALZA';
@@ -1106,6 +1116,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get rulesCalzaAllOrNothingBody =>
       'If the count is exact, you gain a die, up to five. Otherwise, you lose one. Calza can be switched off before the game.';
+
+  @override
+  String get rulesSalsaTitle => 'Salsa, out of turn';
+
+  @override
+  String get rulesSalsaBody =>
+      'With salsa, anyone may raise at any time, without waiting for their turn. If nobody speaks up, the next player in order must speak. Dudo and calza stay with the player who has the floor.';
 
   @override
   String get rulesEndTitle => 'Last pirate standing';
