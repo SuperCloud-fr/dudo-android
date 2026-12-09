@@ -425,5 +425,6 @@
   "systemNetworkResponse": "The network replied {status}: {body}.",
   "@systemNetworkProbeFailed": {"placeholders": {"error": {"type": "String"}}},
   "systemNetworkProbeFailed": "Couldn't check the connection ({error}). Trying again.",
-  "systemSixChars": "You need a six-character code to come aboard."
+  "systemSixChars": "You need a six-character code to come aboard.",
+  "systemSalonUnknown": "No salon exists with that code. Check it."
 }

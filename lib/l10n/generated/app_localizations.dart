@@ -2095,6 +2095,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Il faut un code de six caractères pour monter à bord.'**
   String get systemSixChars;
+
+  /// No description provided for @systemSalonUnknown.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun salon n\'existe avec ce code. Vérifie-le.'**
+  String get systemSalonUnknown;
 }
 
 class _AppLocalizationsDelegate

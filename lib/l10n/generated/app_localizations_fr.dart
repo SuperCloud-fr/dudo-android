@@ -1331,4 +1331,8 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get systemSixChars =>
       'Il faut un code de six caractères pour monter à bord.';
+
+  @override
+  String get systemSalonUnknown =>
+      'Aucun salon n\'existe avec ce code. Vérifie-le.';
 }

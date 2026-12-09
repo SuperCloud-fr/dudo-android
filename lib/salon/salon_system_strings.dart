@@ -69,4 +69,7 @@ abstract final class SalonSystem {
   static String get sixChars =>
       _words?.systemSixChars ??
       'Il faut un code de six caractères pour monter à bord.';
+  static String get salonUnknown =>
+      _words?.systemSalonUnknown ??
+      'Aucun salon n\'existe avec ce code. Vérifie-le.';
 }

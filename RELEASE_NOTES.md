@@ -1,3 +1,7 @@
+# Dudo 0.2.0 — bêta 40 : un code inconnu le dit clairement
+
+- **« Ce salon n'existe pas » au lieu de « injoignable »** : rejoindre un code jamais ouvert (faute de frappe, code périmé) affichait une erreur réseau et laissait croire à une panne. Le serveur expose désormais l'état public du salon ; quand aucun salon ne répond à ce code, l'app répond net : « Aucun salon n'existe avec ce code. Vérifie-le. » Réseau réellement coupé ou réponse illisible : le message d'avant reste, aucune fausse accusation.
+
 # Dudo 0.2.0 — bêta 39 : la table qui ne regarde pas en arrière
 
 - **Plus de retour en tour 12 à la revanche** : chaque partie porte désormais un numéro (epoch). Un téléphone qui s'était endormi à la fin d'une manche gardait le vieux cliché de la table et, en reprenant le statut d'hôte à la revanche, resuscitait la partie d'avant en plein tour 12. Un changement d'epoch jette le cliché : la nouvelle partie démarre à la manche 1.

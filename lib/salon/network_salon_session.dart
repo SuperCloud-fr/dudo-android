@@ -88,6 +88,7 @@ class NetworkSalonSession extends SalonSession
   NetworkSalonSession({
     List<String>? baseUrls,
     this.createSalonCode,
+    this.salonProbe,
     this.channelFactory,
     this.handshakeTimeout = const Duration(seconds: 8),
     this.reconnectDelay = const Duration(milliseconds: 1200),
@@ -123,6 +124,10 @@ class NetworkSalonSession extends SalonSession
 
   /// Injectable "open a salon" (POST {base}/salons) for tests.
   final Future<String?> Function(String base, String hostName)? createSalonCode;
+
+  /// Injectable "does this code exist?" probe for tests. Production walks
+  /// the Worker's public `/salons/{code}/state` route; null = no answer.
+  final Future<bool?> Function(String base, String code)? salonProbe;
 
   /// Injectable WebSocket factory for tests.
   final WebSocketChannel Function(Uri uri)? channelFactory;
@@ -387,8 +392,9 @@ class NetworkSalonSession extends SalonSession
 
     String? refusal;
     for (final base in baseUrls) {
+      SalonJoinResult result;
       try {
-        final result = await _attemptHandshake(base, guest);
+        result = await _attemptHandshake(base, guest);
         if (result.ok) {
           activeBaseUrl = base;
           pushSystemMessage(SalonSystem.connectedTab(code));
@@ -400,6 +406,13 @@ class NetworkSalonSession extends SalonSession
         if (result.message != null) return result;
       } catch (error) {
         refusal = _friendlyError(error);
+      }
+      // Silence here has two very different causes: a dead network, or a
+      // code nobody ever opened — the Worker refuses that upgrade with a
+      // bare 404 the app can only read as "not upgraded". The plain
+      // /state probe tells them apart; a dead network keeps the old story.
+      if (await _salonMissing(base)) {
+        return SalonJoinResult(ok: false, message: SalonSystem.salonUnknown);
       }
     }
     return SalonJoinResult(
@@ -1081,6 +1094,40 @@ class NetworkSalonSession extends SalonSession
         // The socket is still down: chase it. One scheduler at a time.
         _scheduleRecovery(_nextRecoveryDelay());
       }
+    }
+  }
+
+  /// True only when the server FIRMLY says this code has no salon. A
+  /// probe that cannot answer (dead network, 429, garbage) returns false
+  /// so the caller keeps its "injoignable" story instead of blaming the
+  /// code. The Worker's `/state` is the salon's own view, not a guess.
+  Future<bool> _salonMissing(String base) async {
+    final probe = salonProbe;
+    bool? exists;
+    try {
+      exists = probe != null ? await probe(base, code) : await _httpSalonExists(base);
+    } catch (error) {
+      debugPrint('salon: sonde du code impossible : $error');
+      exists = null;
+    }
+    return exists == false;
+  }
+
+  Future<bool?> _httpSalonExists(String base) async {
+    final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+    try {
+      final request = await client
+          .getUrl(Uri.parse('$base/api/v1/salons/$code/state'))
+          .timeout(const Duration(seconds: 4));
+      final response = await request.close().timeout(
+        const Duration(seconds: 4),
+      );
+      final body = await response.transform(utf8.decoder).join();
+      if (response.statusCode != 200) return null;
+      final data = jsonDecode(body);
+      return data is Map && data['active'] == true;
+    } finally {
+      client.close();
     }
   }
 

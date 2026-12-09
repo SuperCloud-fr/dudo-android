@@ -1321,4 +1321,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemSixChars => 'You need a six-character code to come aboard.';
+
+  @override
+  String get systemSalonUnknown => 'No salon exists with that code. Check it.';
 }

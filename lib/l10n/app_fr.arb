@@ -425,5 +425,6 @@
   "systemNetworkResponse": "Le réseau répond {status} : {body}.",
   "@systemNetworkProbeFailed": {"placeholders": {"error": {"type": "String"}}},
   "systemNetworkProbeFailed": "Impossible de vérifier la connexion ({error}). Je réessaie.",
-  "systemSixChars": "Il faut un code de six caractères pour monter à bord."
+  "systemSixChars": "Il faut un code de six caractères pour monter à bord.",
+  "systemSalonUnknown": "Aucun salon n'existe avec ce code. Vérifie-le."
 }

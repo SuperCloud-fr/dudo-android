@@ -328,6 +328,38 @@ void main() {
     expect(harness.channels, isEmpty);
   });
 
+  test('un code inconnu reçoit un refus net, pas une boucle', () async {
+    var probes = 0;
+    final session = NetworkSalonSession(
+      handshakeTimeout: const Duration(milliseconds: 40),
+      channelFactory: (uri) => FakeWebSocketChannel.unreachable(uri),
+      salonProbe: (_, code) async {
+        probes++;
+        expect(code, 'ZZZZZZ');
+        return false;
+      },
+    );
+    final result = await session.joinSalon('zzzzzz', 'Anne');
+
+    expect(result.ok, isFalse);
+    expect(result.message, contains('Aucun salon'));
+    expect(probes, 1);
+    session.dispose();
+  });
+
+  test('une sonde muette garde le message réseau', () async {
+    final session = NetworkSalonSession(
+      handshakeTimeout: const Duration(milliseconds: 40),
+      channelFactory: (uri) => FakeWebSocketChannel.unreachable(uri),
+      salonProbe: (_, _) async => null,
+    );
+    final result = await session.joinSalon('ZZZZZZ', 'Anne');
+
+    expect(result.ok, isFalse);
+    expect(result.message, contains('injoignable'));
+    session.dispose();
+  });
+
   test('un nouveau salon efface le fil du précédent (réseau)', () async {
     final session = NetworkSalonSession(
       handshakeTimeout: const Duration(milliseconds: 40),
