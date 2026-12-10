@@ -1,3 +1,9 @@
+# Dudo 0.2.0 — bêta 44 : une clé de signature stable
+
+- **Mises à jour sans désinstallation** : l'APK est désormais signé par la même clé à chaque publication. Jusqu'ici la CI générait une clé debug neuve à chaque build : Android refusait d'installer une bêta par-dessus la précédente et le téléphone restait silencieusement sur l'ancienne version — celle d'avant le schéma `dudo://`.
+- **Une dernière désinstallation** : la clé change, il faut désinstaller l'ancienne Dudo une fois avant d'installer cette bêta. Les suivantes s'installeront par-dessus.
+- **Vérification** : la fiche de l'app (Paramètres Android → Applications → Dudo) affiche maintenant `0.2.0-beta.44`.
+
 # Dudo 0.2.0 — bêta 43 : le lien qui ouvre la table
 
 - **Invitation par lien** : le partage d'un salon envoie désormais `https://dudo.supercloud.fr/join/CODE`. La page tente d'ouvrir l'app via `dudo://join/CODE` ; si elle n'est pas installée, elle affiche le code à saisir.

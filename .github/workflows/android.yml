@@ -160,8 +160,20 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: gradle-${{ runner.os }}-
 
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.DUDO_KEYSTORE_BASE64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/dudo-release.jks"
+          test -s "$RUNNER_TEMP/dudo-release.jks"
+
       - name: Build release APK (arm64)
         # One engine copy, one ABI: the arm64 APK alone went 50MB -> 19.5MB.
+        env:
+          DUDO_KEYSTORE: ${{ runner.temp }}/dudo-release.jks
+          DUDO_KEYSTORE_PASSWORD: ${{ secrets.DUDO_KEYSTORE_PASSWORD }}
+          DUDO_KEY_ALIAS: ${{ secrets.DUDO_KEY_ALIAS }}
+          DUDO_KEY_PASSWORD: ${{ secrets.DUDO_KEY_PASSWORD }}
         run: flutter build apk --release --target-platform android-arm64
 
       - name: Android lint (release)

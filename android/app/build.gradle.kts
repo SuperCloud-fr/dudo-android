@@ -29,11 +29,29 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        // Clé de release stable, fournie par la CI (secrets GitHub) ; en
+        // local, on retombe sur la clé debug pour que `flutter run` marche.
+        create("release") {
+            val storePath = System.getenv("DUDO_KEYSTORE")
+            if (!storePath.isNullOrBlank()) {
+                storeFile = file(storePath)
+                storePassword = System.getenv("DUDO_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("DUDO_KEY_ALIAS")
+                keyPassword = System.getenv("DUDO_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Sans clé de release (poste de dev), on signe en debug : l'APK
+            // s'installe, mais une release signée ne peut pas le remplacer.
+            signingConfig = if (System.getenv("DUDO_KEYSTORE").isNullOrBlank()) {
+                signingConfigs.getByName("debug")
+            } else {
+                signingConfigs.getByName("release")
+            }
         }
     }
 }
