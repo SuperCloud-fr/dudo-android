@@ -15,7 +15,7 @@ Dudo est un jeu de dés de **Perudo pour Android**, écrit en Flutter : on y jou
 
 - **1 joueur + 1 à 5 pirates IA**, 5 dés par joueur, dernière personne avec un dé gagne.
 - **Règles Perudo complètes** : as joker (paco), surenchères légales, aucune ouverture aux paco, dudo, calza optionnelle, palifico quand un pirate reste à un seul dé, perte de dé, élimination, manche suivante ouverte par le perdant.
-- **Salons multijoueurs en ligne** : jusqu'à 6 pirates, chacun sur son téléphone, code à six caractères partagé par SMS/WhatsApp/mail. L'hôte choisit le nombre **et la difficulté** des bots, puis arbitre les règles (relais `HostGameRelay`) ; les invités rejouent ses décisions en miroir. Les dés ne transitent jamais sur le réseau (chaque table en tire les mêmes depuis une graine partagée). Serveur : `https://dudo.supercloud.fr` (Worker API v1, voir `../worker`).
+- **Salons multijoueurs en ligne** : jusqu'à 6 pirates, chacun sur son téléphone, code à six caractères partagé par SMS/WhatsApp/mail. L'hôte choisit le nombre **et la difficulté** des bots, puis arbitre les règles (relais `HostGameRelay`) ; les invités rejouent ses décisions en miroir. Les dés ne transitent jamais sur le réseau (chaque table en tire les mêmes depuis une graine partagée). Serveur : `https://dudo.supercloud.fr` (Worker API v1, voir `../worker`). Le partage envoie un lien `https://dudo.supercloud.fr/join/CODE` qui rouvre l'app via `dudo://join/CODE` (même schéma que sur iOS).
 - **Solidité du salon** : battement de cœur (ping/pong toutes les 20 s), reprise de siège à la reconnexion (rejoin en pleine partie), timeout de tour 60 s, fil de salon (chat libre, phrases prêtes à l'emploi, réactions), messages système qui expliquent les coupures.
 - **Trois difficultés** : Mousse (prudent), Flibustier (équilibré), Capitaine (probabiliste et féroce).
 - **IA sans triche** : chaque bot ne connaît que ses propres dés, le nombre de dés en jeu et le pari courant. Il estime les probabilités par loi binomiale, avec du bluff et du caractère.
@@ -122,6 +122,7 @@ lib/
   core/
     theme/        couleurs, palettes interchangeables, typographie, ThemeData
     widgets/      fond de taverne, dés, gobelet, boutons, ornements
+    deep_links.dart, navigation.dart   liens `dudo://join/CODE` → flux Rejoindre
   l10n/           sources ARB (fr = référence) ; généré dans l10n/generated/
   game/
     models/       Bid, Player, GameConfig, événements, résultat
