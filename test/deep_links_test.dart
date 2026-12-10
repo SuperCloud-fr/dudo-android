@@ -1,7 +1,10 @@
 import 'package:dudo/core/deep_links.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   test('reconnaît les liens dudo:// et les liens web', () {
     expect(DeepLinks.parseSalonCode('dudo://join/ABC123'), 'ABC123');
     expect(DeepLinks.parseSalonCode('dudo://abc123'), 'ABC123');
@@ -21,5 +24,20 @@ void main() {
     expect(DeepLinks.parseSalonCode('dudo://ABC12'), isNull);
     expect(DeepLinks.parseSalonCode('dudo://join/ABC-12'), isNull);
     expect(DeepLinks.parseSalonCode(null), isNull);
+  });
+
+  testWidgets('reçoit un lien à chaud par le canal natif', (tester) async {
+    final codes = <String>[];
+    DeepLinks.listen(codes.add);
+
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'dudo/links',
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall('link', 'dudo://join/XYZ234'),
+      ),
+      (_) {},
+    );
+
+    expect(codes, ['XYZ234']);
   });
 }
