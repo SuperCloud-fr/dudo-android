@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
+import 'core/navigation.dart';
 import 'core/theme/app_palette.dart';
 import 'core/theme/app_theme.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -22,6 +23,7 @@ class DudoApp extends StatelessWidget {
       builder: (context, palette) {
         return MaterialApp(
           key: ValueKey('dudo-${palette.id}'),
+          navigatorKey: dudoNavigatorKey,
           title: 'Dudo',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.dark(),

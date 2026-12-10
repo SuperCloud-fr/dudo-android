@@ -231,9 +231,16 @@ class _CreateSalonScreenState extends State<CreateSalonScreen> {
 }
 
 class JoinSalonScreen extends StatefulWidget {
-  const JoinSalonScreen({super.key, required this.session});
+  const JoinSalonScreen({
+    super.key,
+    required this.session,
+    this.initialCode,
+  });
 
   final SalonSession session;
+
+  /// Code prérempli par un lien d'invitation (`dudo://join/CODE`).
+  final String? initialCode;
 
   @override
   State<JoinSalonScreen> createState() => _JoinSalonScreenState();
@@ -246,7 +253,7 @@ class _JoinSalonScreenState extends State<JoinSalonScreen> {
   @override
   void initState() {
     super.initState();
-    _code = TextEditingController();
+    _code = TextEditingController(text: widget.initialCode ?? '');
     _name = TextEditingController(text: 'Mousse');
   }
 
@@ -304,7 +311,7 @@ class _JoinSalonScreenState extends State<JoinSalonScreen> {
                       label: l10n.salonCodeLabel,
                       controller: _code,
                       maxLength: 6,
-                      autofocus: true,
+                      autofocus: widget.initialCode == null,
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(
                           RegExp(r'[A-HJ-NP-Z2-9]'),
@@ -325,6 +332,7 @@ class _JoinSalonScreenState extends State<JoinSalonScreen> {
                       label: l10n.salonJoinNameLabel,
                       controller: _name,
                       maxLength: 14,
+                      autofocus: widget.initialCode != null,
                       textCapitalization: TextCapitalization.words,
                     ),
                     const SizedBox(height: 22),
