@@ -1,3 +1,9 @@
+# Dudo 0.2.0 — bêta 43 : le lien qui ouvre la table
+
+- **Invitation par lien** : le partage d'un salon envoie désormais `https://dudo.supercloud.fr/join/CODE`. La page tente d'ouvrir l'app via `dudo://join/CODE` ; si elle n'est pas installée, elle affiche le code à saisir.
+- **Android reconnaît le lien** : le schéma `dudo` est déclaré ; le code est prérempli et le salon rejoint en un geste, que l'app soit fermée ou déjà ouverte.
+- **Pas de salon empilé** : un lien reçu en pleine partie ramène d'abord à l'accueil puis ouvre « Rejoindre », au lieu d'ajouter une seconde table par-dessus la première.
+
 # Dudo 0.2.0 — bêta 42 : le gobelet mystère
 
 - **Un gobelet de plus** : nouvelle règle facultative (désactivée par défaut). Le gobelet mystère contient autant de dés que le joueur le mieux fourni. Ses dés comptent dans tous les paris et toutes les calzas, mais il ne parie jamais — impossible de le dudo.
