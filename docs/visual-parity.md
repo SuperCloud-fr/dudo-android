@@ -96,17 +96,16 @@ l'accueil, une seule entrée réseau).
 ### Règles
 
 Aligné : hero + showcase des dés, sections **numérotées** avec disques laiton,
-exemple d'annonce en citation, puces de conversion, citation finale et CTA
-« Compris ». Les cartes d'appel illustrées (paco/calza/palifico avec icônes)
-restent une finition possible.
+exemple d'annonce en citation, puces de conversion, **cartes d'appel** (pacos,
+calza) et **verdicts Dudo** en deux cartes, citation finale et CTA « Compris ».
 
 ### Réglages
 
 Aligné sur Android : grand titre « L'ambiance » + accroche, **cartes d'ambiance
 avec aperçu miniature** (bois, feutre, cuir, dé ivoire), état « Sélectionnée /
 Choisir cette ambiance », confidentialité. La langue suit la langue du
-téléphone sur les deux apps (plus de sélecteur iOS). Le bloc version reste
-côté iOS ; à ajouter à Android ou retirer des deux.
+téléphone sur les deux apps (plus de sélecteur iOS). Le bloc version a été
+retiré : les deux apps n'affichent plus de version (elle vit dans les releases).
 
 ### Table de jeu
 
@@ -132,9 +131,9 @@ table choisie.
 ### Salon (créer / rejoindre / lobby)
 
 Hub aligné (iOS passe par « Salons multijoueurs », comme Android), fil complet
-dans le lobby (plus de limite à 10), et ordre guests aligné : joueurs →
-« la table arrive » → feed. Restent des finitions sur les cartes de partage et
-le lobby hôte.
+dans le lobby (plus de limite à 10), ordre guests aligné : joueurs → « la table
+arrive » → feed. Carte de code partagée : code 34 pt tracké, carte cuir, quatre
+actions rondes de 44 pt (partage, SMS, mail, WhatsApp) + copie.
 
 ### Chat / Journal / Découverte
 
@@ -166,8 +165,7 @@ le lobby hôte.
 - Typographie : **échelle commune en place** (`AppType` iOS, `textTheme`
   Android) ; quelques tailles locales restent à traiter écran par écran.
 - Écrans : accueil, table, setup, règles, réglages, hub et lobby invité
-  alignés ; restent des finitions (cartes d'appel des règles, partage du lobby
-  hôte, emplacement du bloc version).
+  alignés, y compris les finitions (cartes d'appel, partage, version).
 
 ## 6. Recette d'un écran aligné
 
