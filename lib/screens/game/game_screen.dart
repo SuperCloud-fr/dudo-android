@@ -28,6 +28,9 @@ import 'widgets/palifico_chip.dart';
 import 'widgets/player_seat.dart';
 import 'widgets/reveal_overlay.dart';
 import 'widgets/table_pieces.dart';
+import 'tutorial_coach.dart';
+
+enum _TutorialAction { bid, dudo, calza }
 
 class GameScreen extends StatefulWidget {
   const GameScreen({
@@ -35,11 +38,15 @@ class GameScreen extends StatefulWidget {
     this.config = const GameConfig(),
     this.controller,
     this.salonSession,
+    this.tutorial = false,
   });
 
   final GameConfig config;
   final GameController? controller;
   final NetworkSalonSession? salonSession;
+
+  /// Mode découverte : un seul bot maître de taverne et ses cartes.
+  final bool tutorial;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -53,18 +60,33 @@ class _GameScreenState extends State<GameScreen> {
   int _unreadSalonMessages = 0;
   bool _salonChatOpen = false;
 
+  final TutorialCoach _tutorialCoach = TutorialCoach();
+  TutorialTip? _tutorialTip;
+  _TutorialAction? _pendingTutorialAction;
+  bool _peekLifted = false;
+  int _tutorialRound = 0;
+
   @override
   void initState() {
     super.initState();
     _controller =
         widget.controller ??
-        GameController(config: widget.config, shuffleSeats: true);
+        GameController(
+          config: widget.config,
+          shuffleSeats: !widget.tutorial,
+        );
     _lastPhase = _controller.phase;
+    _tutorialRound = _controller.round;
     _controller.addListener(_onGameChanged);
     final salon = widget.salonSession;
     if (salon != null) {
       _lastObservedSalonMessageCount = salon.messages.length;
       salon.addListener(_onSalonSessionChanged);
+    }
+    if (widget.tutorial) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _evaluateTutorial();
+      });
     }
   }
 
@@ -84,7 +106,12 @@ class _GameScreenState extends State<GameScreen> {
       if (phase == GamePhase.roundOver) HapticFeedback.mediumImpact();
       if (phase == GamePhase.gameOver) HapticFeedback.heavyImpact();
     }
+    if (_controller.round != _tutorialRound) {
+      _tutorialRound = _controller.round;
+      _peekLifted = false;
+    }
     if (mounted) setState(() {});
+    _evaluateTutorial();
   }
 
   void _onSalonSessionChanged() {
@@ -111,6 +138,55 @@ class _GameScreenState extends State<GameScreen> {
       _lastObservedSalonMessageCount = messages.length;
     }
     setState(() {});
+  }
+
+  // MARK: - Mode découverte
+
+  void _evaluateTutorial() {
+    if (!widget.tutorial || !mounted || _tutorialTip != null) return;
+    final next = _tutorialCoach.next(
+      phase: _controller.phase,
+      peekLifted: _peekLifted,
+      canBeginBidding: _controller.canBeginBiddingFromPeek,
+      palifico: _controller.palifico,
+    );
+    if (next == null) return;
+    setState(() => _tutorialTip = next);
+    _controller.pauseBots();
+  }
+
+  void _dismissTutorial() {
+    final action = _pendingTutorialAction;
+    setState(() {
+      _tutorialTip = null;
+      _pendingTutorialAction = null;
+    });
+    _controller.resumeBots();
+    switch (action) {
+      case _TutorialAction.bid:
+        _showBidSheet();
+      case _TutorialAction.dudo:
+        HapticFeedback.heavyImpact();
+        _controller.callHumanDudo();
+      case _TutorialAction.calza:
+        HapticFeedback.heavyImpact();
+        _controller.callHumanCalza();
+      case null:
+        _evaluateTutorial();
+    }
+  }
+
+  /// Au premier appui sur une action, le Vieux Mousse explique les trois
+  /// choix avant d'exécuter celle qui a été touchée.
+  bool _takeTutorialTurn(_TutorialAction action) {
+    if (!widget.tutorial || _tutorialTip != null) return false;
+    if (!_tutorialCoach.takeTurn()) return false;
+    setState(() {
+      _tutorialTip = TutorialTip.turn;
+      _pendingTutorialAction = action;
+    });
+    _controller.pauseBots();
+    return true;
   }
 
   @override
@@ -175,6 +251,13 @@ class _GameScreenState extends State<GameScreen> {
                         ),
                       ),
                     ),
+                  ),
+                ),
+              if (widget.tutorial && _tutorialTip != null)
+                Positioned.fill(
+                  child: TutorialCard(
+                    tip: _tutorialTip!,
+                    onDismiss: _dismissTutorial,
                   ),
                 ),
             ],
@@ -591,6 +674,12 @@ class _GameScreenState extends State<GameScreen> {
           starterName: _controller.players[_controller.starter].name,
           canBeginBidding: _controller.canBeginBiddingFromPeek,
           onReady: _controller.beginBidding,
+          onReveal: widget.tutorial
+              ? () {
+                  _peekLifted = true;
+                  _evaluateTutorial();
+                }
+              : null,
         );
       case GamePhase.reveal:
       case GamePhase.roundOver:
@@ -627,6 +716,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _showBidSheet() async {
+    if (_takeTutorialTurn(_TutorialAction.bid)) return;
     final initial = _controller.defaultHumanBid;
     if (initial == null) return;
     final previous = _controller.currentBid;
@@ -659,6 +749,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _confirmDudo() async {
+    if (_takeTutorialTurn(_TutorialAction.dudo)) return;
     final bid = _controller.currentBid;
     if (bid == null || !_controller.canHumanChallenge) return;
     final l10n = AppLocalizations.of(context)!;
@@ -702,6 +793,7 @@ class _GameScreenState extends State<GameScreen> {
   }
 
   Future<void> _confirmCalza() async {
+    if (_takeTutorialTurn(_TutorialAction.calza)) return;
     final bid = _controller.currentBid;
     if (bid == null || !_controller.canHumanCalza) return;
     final l10n = AppLocalizations.of(context)!;

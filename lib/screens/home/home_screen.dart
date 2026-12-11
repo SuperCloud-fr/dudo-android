@@ -8,9 +8,11 @@ import '../../core/widgets/dice_face.dart';
 import '../../core/widgets/ornaments.dart';
 import '../../core/widgets/tavern_background.dart';
 import '../../core/widgets/tavern_button.dart';
+import '../../game/models/game_config.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../salon/network_salon_session.dart';
 import '../../salon/screens/salon_screens.dart';
+import '../game/game_screen.dart';
 import '../rules/rules_screen.dart';
 import '../settings/settings_screen.dart';
 import '../setup/setup_screen.dart';
@@ -91,6 +93,26 @@ class HomeScreen extends StatelessWidget {
                                   Navigator.of(context).push(
                                     MaterialPageRoute<void>(
                                       builder: (_) => const SetupScreen(),
+                                    ),
+                                  );
+                                },
+                              ),
+                              const SizedBox(height: 10),
+                              TavernButton(
+                                label: l10n.homeTutorial,
+                                icon: Icons.school_outlined,
+                                tone: TavernButtonTone.ghost,
+                                expand: true,
+                                onPressed: () {
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) => const GameScreen(
+                                        config: GameConfig(
+                                          opponentCount: 1,
+                                          botNameOverride: 'Le Vieux Mousse',
+                                        ),
+                                        tutorial: true,
+                                      ),
                                     ),
                                   );
                                 },

@@ -2167,6 +2167,114 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Aucun salon n\'existe avec ce code. Vérifie-le.'**
   String get systemSalonUnknown;
+
+  /// No description provided for @homeTutorial.
+  ///
+  /// In fr, this message translates to:
+  /// **'MODE DÉCOUVERTE'**
+  String get homeTutorial;
+
+  /// No description provided for @tutorialSpeaker.
+  ///
+  /// In fr, this message translates to:
+  /// **'LE VIEUX MOUSSE'**
+  String get tutorialSpeaker;
+
+  /// No description provided for @tutorialGotIt.
+  ///
+  /// In fr, this message translates to:
+  /// **'COMPRIS'**
+  String get tutorialGotIt;
+
+  /// No description provided for @tutorialWelcomeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bienvenue à la taverne'**
+  String get tutorialWelcomeTitle;
+
+  /// No description provided for @tutorialWelcomeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je suis le Vieux Mousse. On joue une manche ensemble et je t\'explique chaque étape. Chaque pirate cache cinq dés sous son gobelet ; le dernier avec au moins un dé gagne.'**
+  String get tutorialWelcomeBody;
+
+  /// No description provided for @tutorialWelcomeBullet1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tu ne vois que tes propres dés.'**
+  String get tutorialWelcomeBullet1;
+
+  /// No description provided for @tutorialWelcomeBullet2.
+  ///
+  /// In fr, this message translates to:
+  /// **'À ton tour, tu annonces ce que la table cache.'**
+  String get tutorialWelcomeBullet2;
+
+  /// No description provided for @tutorialPeekTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes dés, rien qu\'à toi'**
+  String get tutorialPeekTitle;
+
+  /// No description provided for @tutorialPeekBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lève le gobelet quand tu veux : tu es le seul à voir ta main. Les 1 sont des pacos, des jokers qui comptent pour toutes les autres faces. On ne peut pas ouvrir une manche sur les pacos.'**
+  String get tutorialPeekBody;
+
+  /// No description provided for @tutorialBidTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre les annonces'**
+  String get tutorialBidTitle;
+
+  /// No description provided for @tutorialBidBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand tu es prêt, ouvre les annonces. Tu annonces au moins N dés d\'une face sur toute la table. Par exemple : « deux dés de 5 ». Mon annonce devra être plus forte que la tienne.'**
+  String get tutorialBidBody;
+
+  /// No description provided for @tutorialBidBullet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus de dés, ou la même quantité avec une face plus haute.'**
+  String get tutorialBidBullet;
+
+  /// No description provided for @tutorialPalificoTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Palifico'**
+  String get tutorialPalificoTitle;
+
+  /// No description provided for @tutorialPalificoBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un pirate est tombé à un seul dé : la manche est palifico. La face est verrouillée par la première annonce, et les pacos ne sont plus des jokers.'**
+  String get tutorialPalificoBody;
+
+  /// No description provided for @tutorialPalificoBullet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Seule la quantité peut monter.'**
+  String get tutorialPalificoBullet;
+
+  /// No description provided for @tutorialTurnTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tes trois choix'**
+  String get tutorialTurnTitle;
+
+  /// No description provided for @tutorialTurnBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'À ton tour : ANNONCER surenchérit (plus de dés, ou une face plus haute) ; DU DO conteste le dernier pari — on lève les gobelets, et si le pari tient, tu perds un dé, sinon c\'est moi ; CALZA parie sur le compte exact — juste, tu gagnes un dé, faux, tu en perds un.'**
+  String get tutorialTurnBody;
+
+  /// No description provided for @tutorialTurnBullet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les pacos comptent dans le total, sauf si le pari porte sur les pacos.'**
+  String get tutorialTurnBullet;
 }
 
 class _AppLocalizationsDelegate

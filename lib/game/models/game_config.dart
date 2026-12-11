@@ -85,6 +85,7 @@ class GameConfig {
     this.calzaEnabled = true,
     this.salsaEnabled = false,
     this.mysteryCupEnabled = false,
+    this.botNameOverride,
   }) : assert(opponentCount >= 1 && opponentCount <= 5);
 
   final int opponentCount;
@@ -99,6 +100,9 @@ class GameConfig {
   /// live sailor. It never bids and only loses a die when the last sailor
   /// at the top count drops below it.
   final bool mysteryCupEnabled;
+
+  /// Discovery mode: every bot answers to this name (one bot, the Old Salt).
+  final String? botNameOverride;
 
   int get playerCount => opponentCount + 1;
 }

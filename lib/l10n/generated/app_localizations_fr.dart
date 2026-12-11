@@ -1374,4 +1374,66 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get systemSalonUnknown =>
       'Aucun salon n\'existe avec ce code. Vérifie-le.';
+
+  @override
+  String get homeTutorial => 'MODE DÉCOUVERTE';
+
+  @override
+  String get tutorialSpeaker => 'LE VIEUX MOUSSE';
+
+  @override
+  String get tutorialGotIt => 'COMPRIS';
+
+  @override
+  String get tutorialWelcomeTitle => 'Bienvenue à la taverne';
+
+  @override
+  String get tutorialWelcomeBody =>
+      'Je suis le Vieux Mousse. On joue une manche ensemble et je t\'explique chaque étape. Chaque pirate cache cinq dés sous son gobelet ; le dernier avec au moins un dé gagne.';
+
+  @override
+  String get tutorialWelcomeBullet1 => 'Tu ne vois que tes propres dés.';
+
+  @override
+  String get tutorialWelcomeBullet2 =>
+      'À ton tour, tu annonces ce que la table cache.';
+
+  @override
+  String get tutorialPeekTitle => 'Tes dés, rien qu\'à toi';
+
+  @override
+  String get tutorialPeekBody =>
+      'Lève le gobelet quand tu veux : tu es le seul à voir ta main. Les 1 sont des pacos, des jokers qui comptent pour toutes les autres faces. On ne peut pas ouvrir une manche sur les pacos.';
+
+  @override
+  String get tutorialBidTitle => 'Ouvre les annonces';
+
+  @override
+  String get tutorialBidBody =>
+      'Quand tu es prêt, ouvre les annonces. Tu annonces au moins N dés d\'une face sur toute la table. Par exemple : « deux dés de 5 ». Mon annonce devra être plus forte que la tienne.';
+
+  @override
+  String get tutorialBidBullet =>
+      'Plus de dés, ou la même quantité avec une face plus haute.';
+
+  @override
+  String get tutorialPalificoTitle => 'Palifico';
+
+  @override
+  String get tutorialPalificoBody =>
+      'Un pirate est tombé à un seul dé : la manche est palifico. La face est verrouillée par la première annonce, et les pacos ne sont plus des jokers.';
+
+  @override
+  String get tutorialPalificoBullet => 'Seule la quantité peut monter.';
+
+  @override
+  String get tutorialTurnTitle => 'Tes trois choix';
+
+  @override
+  String get tutorialTurnBody =>
+      'À ton tour : ANNONCER surenchérit (plus de dés, ou une face plus haute) ; DU DO conteste le dernier pari — on lève les gobelets, et si le pari tient, tu perds un dé, sinon c\'est moi ; CALZA parie sur le compte exact — juste, tu gagnes un dé, faux, tu en perds un.';
+
+  @override
+  String get tutorialTurnBullet =>
+      'Les pacos comptent dans le total, sauf si le pari porte sur les pacos.';
 }

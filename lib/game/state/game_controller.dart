@@ -275,7 +275,7 @@ class GameController extends ChangeNotifier {
       players.add(
         Player(
           seat: seat,
-          name: profile.name,
+          name: config.botNameOverride ?? profile.name,
           isHuman: false,
           sigil: profile.sigil,
           accent: profile.accent,

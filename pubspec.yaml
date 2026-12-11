@@ -1,7 +1,7 @@
 name: dudo
 description: "Dudo — le jeu de dés du mensonge"
 publish_to: "none"
-version: 0.2.0-beta.45+50
+version: 0.2.0-beta.46+51
 
 environment:
   sdk: ^3.13.7

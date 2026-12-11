@@ -1363,4 +1363,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get systemSalonUnknown => 'No salon exists with that code. Check it.';
+
+  @override
+  String get homeTutorial => 'DISCOVERY MODE';
+
+  @override
+  String get tutorialSpeaker => 'OLD SALT';
+
+  @override
+  String get tutorialGotIt => 'GOT IT';
+
+  @override
+  String get tutorialWelcomeTitle => 'Welcome to the tavern';
+
+  @override
+  String get tutorialWelcomeBody =>
+      'I\'m Old Salt. We\'ll play one round together and I\'ll explain each step. Every pirate hides five dice under their cup; the last one with a die wins.';
+
+  @override
+  String get tutorialWelcomeBullet1 => 'You only see your own dice.';
+
+  @override
+  String get tutorialWelcomeBullet2 =>
+      'On your turn, you bid on what the table hides.';
+
+  @override
+  String get tutorialPeekTitle => 'Your dice, your secret';
+
+  @override
+  String get tutorialPeekBody =>
+      'Lift the cup whenever you like: you\'re the only one who sees your hand. Aces are pacos, jokers that count for every other face. You can\'t open a round on pacos.';
+
+  @override
+  String get tutorialBidTitle => 'Open the bids';
+
+  @override
+  String get tutorialBidBody =>
+      'When you\'re ready, open the bids. You bid at least N dice of one face across the whole table. For example: “two fives”. My bid will have to beat yours.';
+
+  @override
+  String get tutorialBidBullet =>
+      'More dice, or the same count with a higher face.';
+
+  @override
+  String get tutorialPalificoTitle => 'Palifico';
+
+  @override
+  String get tutorialPalificoBody =>
+      'A pirate is down to one die: this round is palifico. The first bid locks the face, and pacos stop being jokers.';
+
+  @override
+  String get tutorialPalificoBullet => 'Only the count can rise.';
+
+  @override
+  String get tutorialTurnTitle => 'Your three choices';
+
+  @override
+  String get tutorialTurnBody =>
+      'On your turn: BID raises (more dice, or a higher face); DUDO challenges the last bid — cups lift, and if the bid holds you lose a die, otherwise I do; CALZA bets on the exact count — right, you gain a die, wrong, you lose one.';
+
+  @override
+  String get tutorialTurnBullet =>
+      'Pacos count in the total, unless the bid is on pacos.';
 }

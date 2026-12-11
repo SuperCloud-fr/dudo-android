@@ -1,3 +1,9 @@
+# Dudo 0.2.0 — bêta 46 : le Vieux Mousse montre le jeu
+
+- **Mode découverte** : depuis l’accueil, une partie solo contre un seul bot, le Vieux Mousse, qui explique les règles une par une. Cartes contextuelles (bienvenue, tes dés, ouvrir les annonces, palifico, les trois choix) qui mettent la table en pause jusqu’à « Compris ».
+- **Au premier appui** sur ANNONCER, DU DO ou CALZA, la carte des trois choix explique ce que fait chaque action, puis exécute celle que tu as touchée.
+- Même contenu et même rythme que sur iPhone.
+
 # Dudo 0.2.0 — bêta 45 : les liens ouvrent la table
 
 - **Partage avec lien** : SMS, mail, WhatsApp et le partage système envoient désormais `https://dudo.supercloud.fr/join/CODE` en plus du code. Le destinataire clique, la table s’ouvre.

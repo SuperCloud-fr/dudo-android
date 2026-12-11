@@ -24,6 +24,7 @@ class PeekOverlay extends StatefulWidget {
     required this.starterName,
     required this.canBeginBidding,
     required this.onReady,
+    this.onReveal,
     this.chatAction,
   });
 
@@ -34,6 +35,7 @@ class PeekOverlay extends StatefulWidget {
   final String starterName;
   final bool canBeginBidding;
   final VoidCallback onReady;
+  final VoidCallback? onReveal;
   final Widget? chatAction;
 
   @override
@@ -77,6 +79,7 @@ class _PeekOverlayState extends State<PeekOverlay>
     if (_revealed || !mounted) return;
     HapticFeedback.mediumImpact();
     setState(() => _revealed = true);
+    widget.onReveal?.call();
     if (MediaQuery.disableAnimationsOf(context)) {
       _reveal.value = 1;
     } else {
