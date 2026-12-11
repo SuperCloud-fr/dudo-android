@@ -1425,4 +1425,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tutorialTurnBullet =>
       'Pacos count in the total, unless the bid is on pacos.';
+
+  @override
+  String get salonReport => 'Report';
+
+  @override
+  String get salonBlock => 'Block';
+
+  @override
+  String get salonUnblock => 'Unblock';
+
+  @override
+  String get salonUnblockAll => 'Unblock all';
+
+  @override
+  String get salonReportSent => 'Report sent. Thank you.';
+
+  @override
+  String salonBlocked(String name) {
+    return '$name is blocked. Their messages are hidden.';
+  }
+
+  @override
+  String salonBlockedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count blocked players',
+      one: '1 blocked player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salonManageBlocked => 'Manage';
+
+  @override
+  String get salonBlockedEmpty => 'No blocked players.';
+
+  @override
+  String get salonReportTitle => 'Report this message';
+
+  @override
+  String get salonReportReasonSpam => 'Spam';
+
+  @override
+  String get salonReportReasonInsult => 'Insult';
+
+  @override
+  String get salonReportReasonHarassment => 'Harassment';
+
+  @override
+  String get salonReportReasonOther => 'Other';
+
+  @override
+  String get salonConductRules => 'Community rules';
 }

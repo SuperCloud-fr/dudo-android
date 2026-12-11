@@ -7,6 +7,7 @@ import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/tavern_background.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../salon/widgets/message_actions.dart';
 
 /// Réglages : the look of the tavern lives here. Picking an atmosphere
 /// repaints every screen through [PaletteStore]; the choice rides in
@@ -66,6 +67,22 @@ class SettingsScreen extends StatelessWidget {
                                   ],
                                   const SizedBox(height: 4),
                                   const _PrivacyPolicyLink(),
+                                  TextButton.icon(
+                                    onPressed: openConductRules,
+                                    icon: const Icon(
+                                      Icons.shield_outlined,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      l10n.salonConductRules,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                            color: AppColors.parchmentMuted,
+                                          ),
+                                    ),
+                                  ),
                                   const SizedBox(height: 10),
                                 ],
                               ),

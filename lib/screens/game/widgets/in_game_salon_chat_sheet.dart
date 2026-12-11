@@ -4,7 +4,9 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/tavern_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../salon/network_salon_session.dart';
+import '../../../salon/blocked_players.dart';
 import '../../../salon/salon_models.dart';
+import '../../../salon/widgets/message_actions.dart';
 import '../../../salon/widgets/reaction_bar.dart';
 import '../../../salon/widgets/salon_bits.dart';
 import '../../../salon/widgets/salon_message_bubble.dart';
@@ -39,10 +41,13 @@ class InGameSalonChatSheet extends StatelessWidget {
           top: false,
           bottom: false,
           child: AnimatedBuilder(
-            animation: session,
+            animation: Listenable.merge([session, BlockedPlayers.instance]),
             builder: (context, _) {
               final messages = List<SalonMessage>.unmodifiable(
-                session.messages,
+                session.messages.where(
+                  (message) =>
+                      !BlockedPlayers.instance.isBlocked(message.authorName),
+                ),
               );
               return Column(
                 children: [
@@ -58,6 +63,29 @@ class InGameSalonChatSheet extends StatelessWidget {
                       ),
                     ),
                   ),
+                  if (!BlockedPlayers.instance.isEmpty)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 8, 4),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.salonBlockedCount(
+                                BlockedPlayers.instance.names.length,
+                              ),
+                              style: TextStyle(
+                                color: AppColors.parchmentMuted,
+                                fontSize: 11,
+                              ),
+                            ),
+                          ),
+                          TextButton(
+                            onPressed: () => showBlockedPlayersSheet(context),
+                            child: Text(l10n.salonManageBlocked),
+                          ),
+                        ],
+                      ),
+                    ),
                   Divider(
                     height: 1,
                     color: AppColors.brassDim.withValues(alpha: 0.45),
@@ -71,8 +99,31 @@ class InGameSalonChatSheet extends StatelessWidget {
                         vertical: 10,
                       ),
                       itemCount: messages.length,
-                      itemBuilder: (context, index) => SalonMessageBubble(
-                        message: messages[messages.length - 1 - index],
+                      itemBuilder: (context, index) {
+                        final message = messages[messages.length - 1 - index];
+                        return GestureDetector(
+                          onLongPress: () => showMessageActions(
+                            context,
+                            message: message,
+                            session: session,
+                          ),
+                          child: SalonMessageBubble(message: message),
+                        );
+                      },
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton.icon(
+                        onPressed: openConductRules,
+                        icon: const Icon(Icons.shield_outlined, size: 14),
+                        label: Text(l10n.salonConductRules),
+                        style: TextButton.styleFrom(
+                          foregroundColor: AppColors.brassDim,
+                          textStyle: TextStyle(fontSize: 11),
+                        ),
                       ),
                     ),
                   ),

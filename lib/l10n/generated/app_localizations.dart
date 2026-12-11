@@ -2275,6 +2275,96 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Les pacos comptent dans le total, sauf si le pari porte sur les pacos.'**
   String get tutorialTurnBullet;
+
+  /// No description provided for @salonReport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler'**
+  String get salonReport;
+
+  /// No description provided for @salonBlock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bloquer'**
+  String get salonBlock;
+
+  /// No description provided for @salonUnblock.
+  ///
+  /// In fr, this message translates to:
+  /// **'Débloquer'**
+  String get salonUnblock;
+
+  /// No description provided for @salonUnblockAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout débloquer'**
+  String get salonUnblockAll;
+
+  /// No description provided for @salonReportSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement envoyé. Merci.'**
+  String get salonReportSent;
+
+  /// No description provided for @salonBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'{name} est bloqué. Ses messages sont masqués.'**
+  String salonBlocked(String name);
+
+  /// No description provided for @salonBlockedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 joueur bloqué} other{{count} joueurs bloqués}}'**
+  String salonBlockedCount(int count);
+
+  /// No description provided for @salonManageBlocked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gérer'**
+  String get salonManageBlocked;
+
+  /// No description provided for @salonBlockedEmpty.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun joueur bloqué.'**
+  String get salonBlockedEmpty;
+
+  /// No description provided for @salonReportTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler ce message'**
+  String get salonReportTitle;
+
+  /// No description provided for @salonReportReasonSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Spam'**
+  String get salonReportReasonSpam;
+
+  /// No description provided for @salonReportReasonInsult.
+  ///
+  /// In fr, this message translates to:
+  /// **'Insulte'**
+  String get salonReportReasonInsult;
+
+  /// No description provided for @salonReportReasonHarassment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Harcèlement'**
+  String get salonReportReasonHarassment;
+
+  /// No description provided for @salonReportReasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get salonReportReasonOther;
+
+  /// No description provided for @salonConductRules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règles de conduite'**
+  String get salonConductRules;
 }
 
 class _AppLocalizationsDelegate

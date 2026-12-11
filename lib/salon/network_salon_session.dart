@@ -601,6 +601,17 @@ class NetworkSalonSession extends SalonSession
   }
 
   @override
+  Future<void> sendReport(String clientId, String reason) async {
+    if (clientId.isEmpty || _channel == null) return;
+    if (!_spendChat()) return;
+    _sendJson(<String, dynamic>{
+      'type': 'report',
+      'clientId': clientId,
+      'reason': reason,
+    });
+  }
+
+  @override
   Future<void> startGame() async {
     if (_disposed || role != SalonRole.host || isStarting) return;
     // Several taps while the Worker answers must not queue several rounds.

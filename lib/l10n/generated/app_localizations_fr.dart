@@ -1436,4 +1436,59 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tutorialTurnBullet =>
       'Les pacos comptent dans le total, sauf si le pari porte sur les pacos.';
+
+  @override
+  String get salonReport => 'Signaler';
+
+  @override
+  String get salonBlock => 'Bloquer';
+
+  @override
+  String get salonUnblock => 'Débloquer';
+
+  @override
+  String get salonUnblockAll => 'Tout débloquer';
+
+  @override
+  String get salonReportSent => 'Signalement envoyé. Merci.';
+
+  @override
+  String salonBlocked(String name) {
+    return '$name est bloqué. Ses messages sont masqués.';
+  }
+
+  @override
+  String salonBlockedCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count joueurs bloqués',
+      one: '1 joueur bloqué',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get salonManageBlocked => 'Gérer';
+
+  @override
+  String get salonBlockedEmpty => 'Aucun joueur bloqué.';
+
+  @override
+  String get salonReportTitle => 'Signaler ce message';
+
+  @override
+  String get salonReportReasonSpam => 'Spam';
+
+  @override
+  String get salonReportReasonInsult => 'Insulte';
+
+  @override
+  String get salonReportReasonHarassment => 'Harcèlement';
+
+  @override
+  String get salonReportReasonOther => 'Autre';
+
+  @override
+  String get salonConductRules => 'Règles de conduite';
 }

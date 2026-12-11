@@ -15,7 +15,9 @@ import '../../l10n/generated/app_localizations.dart';
 import '../../screens/game/game_screen.dart';
 import '../network_game.dart';
 import '../network_salon_session.dart';
+import '../blocked_players.dart';
 import '../salon_models.dart';
+import '../widgets/message_actions.dart';
 import '../widgets/reaction_bar.dart';
 import '../widgets/salon_bits.dart';
 import '../widgets/salon_crew_card.dart';
@@ -704,8 +706,75 @@ class _SalonLobbyScreenState extends State<SalonLobbyScreen> {
                             const SizedBox(height: 18),
                             SalonSectionLabel(l10n.salonFeedSection),
                             const SizedBox(height: 8),
-                            for (final message in session.messages)
-                              SalonMessageBubble(message: message),
+                            AnimatedBuilder(
+                              animation: BlockedPlayers.instance,
+                              builder: (context, _) {
+                                final messages = session.messages
+                                    .where(
+                                      (message) => !BlockedPlayers.instance
+                                          .isBlocked(message.authorName),
+                                    )
+                                    .toList(growable: false);
+                                return Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    if (!BlockedPlayers.instance.isEmpty)
+                                      Row(
+                                        children: [
+                                          Expanded(
+                                            child: Text(
+                                              l10n.salonBlockedCount(
+                                                BlockedPlayers
+                                                    .instance.names.length,
+                                              ),
+                                              style: TextStyle(
+                                                color: AppColors.parchmentMuted,
+                                                fontSize: 11,
+                                              ),
+                                            ),
+                                          ),
+                                          TextButton(
+                                            onPressed: () =>
+                                                showBlockedPlayersSheet(context),
+                                            child: Text(
+                                              l10n.salonManageBlocked,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    for (final message in messages)
+                                      GestureDetector(
+                                        onLongPress: () => showMessageActions(
+                                          context,
+                                          message: message,
+                                          session: session,
+                                        ),
+                                        child: SalonMessageBubble(
+                                          message: message,
+                                        ),
+                                      ),
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: TextButton.icon(
+                                        onPressed: openConductRules,
+                                        icon: const Icon(
+                                          Icons.shield_outlined,
+                                          size: 14,
+                                        ),
+                                        label: Text(l10n.salonConductRules),
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: AppColors.brassDim,
+                                          textStyle: TextStyle(
+                                            fontSize: 11,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
                           ],
                         ),
                       ),

@@ -456,5 +456,22 @@
   "tutorialPalificoBullet": "Only the count can rise.",
   "tutorialTurnTitle": "Your three choices",
   "tutorialTurnBody": "On your turn: BID raises (more dice, or a higher face); DUDO challenges the last bid — cups lift, and if the bid holds you lose a die, otherwise I do; CALZA bets on the exact count — right, you gain a die, wrong, you lose one.",
-  "tutorialTurnBullet": "Pacos count in the total, unless the bid is on pacos."
+  "tutorialTurnBullet": "Pacos count in the total, unless the bid is on pacos.",
+  "salonReport": "Report",
+  "salonBlock": "Block",
+  "salonUnblock": "Unblock",
+  "salonUnblockAll": "Unblock all",
+  "salonReportSent": "Report sent. Thank you.",
+  "salonBlocked": "{name} is blocked. Their messages are hidden.",
+  "@salonBlocked": {"placeholders": {"name": {"type": "String"}}},
+  "salonBlockedCount": "{count, plural, =1{1 blocked player} other{{count} blocked players}}",
+  "@salonBlockedCount": {"placeholders": {"count": {"type": "int"}}},
+  "salonManageBlocked": "Manage",
+  "salonBlockedEmpty": "No blocked players.",
+  "salonReportTitle": "Report this message",
+  "salonReportReasonSpam": "Spam",
+  "salonReportReasonInsult": "Insult",
+  "salonReportReasonHarassment": "Harassment",
+  "salonReportReasonOther": "Other",
+  "salonConductRules": "Community rules"
 }

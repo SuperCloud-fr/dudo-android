@@ -6,12 +6,14 @@ import 'core/deep_links.dart';
 import 'core/navigation.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_palette.dart';
+import 'salon/blocked_players.dart';
 import 'salon/network_salon_session.dart';
 import 'salon/screens/salon_screens.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PaletteStore.restore();
+  await BlockedPlayers.instance.restore();
   void applySystemChrome() {
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(

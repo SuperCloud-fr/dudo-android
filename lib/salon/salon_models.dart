@@ -82,6 +82,7 @@ abstract class SalonBackend {
   void setBotName(int botSeat, String name);
   Future<void> sendReaction(String emoji);
   Future<void> sendChat(String body);
+  Future<void> sendReport(String clientId, String reason);
   void dispose();
 }
 
@@ -177,6 +178,8 @@ abstract class SalonSession extends ChangeNotifier {
   Future<void> sendReaction(String emoji);
 
   Future<void> sendChat(String body);
+
+  Future<void> sendReport(String clientId, String reason);
 
   Future<void> startGame();
 
@@ -366,6 +369,12 @@ class LocalSalonSession extends SalonSession implements SalonBackend {
         notifyListeners();
       }
     });
+  }
+
+  @override
+  Future<void> sendReport(String clientId, String reason) async {
+    // Prototype hors réseau : rien à modérer, on accuse réception.
+    pushSystemMessage('Signalement envoyé. Merci.');
   }
 
   void _push(

@@ -456,5 +456,22 @@
   "tutorialPalificoBullet": "Seule la quantité peut monter.",
   "tutorialTurnTitle": "Tes trois choix",
   "tutorialTurnBody": "À ton tour : ANNONCER surenchérit (plus de dés, ou une face plus haute) ; DU DO conteste le dernier pari — on lève les gobelets, et si le pari tient, tu perds un dé, sinon c'est moi ; CALZA parie sur le compte exact — juste, tu gagnes un dé, faux, tu en perds un.",
-  "tutorialTurnBullet": "Les pacos comptent dans le total, sauf si le pari porte sur les pacos."
+  "tutorialTurnBullet": "Les pacos comptent dans le total, sauf si le pari porte sur les pacos.",
+  "salonReport": "Signaler",
+  "salonBlock": "Bloquer",
+  "salonUnblock": "Débloquer",
+  "salonUnblockAll": "Tout débloquer",
+  "salonReportSent": "Signalement envoyé. Merci.",
+  "salonBlocked": "{name} est bloqué. Ses messages sont masqués.",
+  "@salonBlocked": {"placeholders": {"name": {"type": "String"}}},
+  "salonBlockedCount": "{count, plural, =1{1 joueur bloqué} other{{count} joueurs bloqués}}",
+  "@salonBlockedCount": {"placeholders": {"count": {"type": "int"}}},
+  "salonManageBlocked": "Gérer",
+  "salonBlockedEmpty": "Aucun joueur bloqué.",
+  "salonReportTitle": "Signaler ce message",
+  "salonReportReasonSpam": "Spam",
+  "salonReportReasonInsult": "Insulte",
+  "salonReportReasonHarassment": "Harcèlement",
+  "salonReportReasonOther": "Autre",
+  "salonConductRules": "Règles de conduite"
 }
