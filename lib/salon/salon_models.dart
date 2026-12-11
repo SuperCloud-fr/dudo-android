@@ -195,8 +195,14 @@ abstract class SalonSession extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Lien d'invitation : la page web tente d'ouvrir l'app (`dudo://`), et
+  /// retombe sur le code si elle n'est pas installée.
+  String get joinLink => 'https://dudo.supercloud.fr/join/$code';
+
+  String get _inviteText => 'Rejoins le salon Dudo : $code — $joinLink';
+
   Future<void> shareCode() async {
-    final body = 'Rejoins le salon Dudo : $code';
+    final body = _inviteText;
     try {
       await SharePlus.instance.share(ShareParams(text: body));
     } on MissingPluginException {
@@ -205,22 +211,18 @@ abstract class SalonSession extends ChangeNotifier {
   }
 
   Future<void> shareOnWhatsapp() async => _open(
-    Uri.parse(
-      'https://wa.me/?text=${Uri.encodeComponent('Rejoins le salon Dudo : $code')}',
-    ),
+    Uri.parse('https://wa.me/?text=${Uri.encodeComponent(_inviteText)}'),
     clipboard: true,
   );
 
   Future<void> writeOnSms() async => _open(
-    Uri.parse(
-      'sms:?body=${Uri.encodeComponent('Rejoins le salon Dudo : $code')}',
-    ),
+    Uri.parse('sms:?body=${Uri.encodeComponent(_inviteText)}'),
     clipboard: true,
   );
 
   Future<void> writeOnMail() async => _open(
     Uri.parse(
-      'mailto:?subject=${Uri.encodeComponent('Salon Dudo $code')}&body=${Uri.encodeComponent('Rejoins le salon Dudo : $code')}',
+      'mailto:?subject=${Uri.encodeComponent('Salon Dudo $code')}&body=${Uri.encodeComponent(_inviteText)}',
     ),
   );
 

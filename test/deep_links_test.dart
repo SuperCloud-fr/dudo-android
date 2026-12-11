@@ -1,4 +1,5 @@
 import 'package:dudo/core/deep_links.dart';
+import 'package:dudo/salon/salon_models.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,6 +25,17 @@ void main() {
     expect(DeepLinks.parseSalonCode('dudo://ABC12'), isNull);
     expect(DeepLinks.parseSalonCode('dudo://join/ABC-12'), isNull);
     expect(DeepLinks.parseSalonCode(null), isNull);
+  });
+
+  test('le partage du salon contient le lien /join/CODE', () async {
+    final session = LocalSalonSession();
+    await session.createSalon('Mousse', 2);
+
+    expect(
+      session.joinLink,
+      'https://dudo.supercloud.fr/join/${session.code}',
+    );
+    expect(SalonSession.alphabet.contains(session.code[0]), isTrue);
   });
 
   testWidgets('reçoit un lien à chaud par le canal natif', (tester) async {

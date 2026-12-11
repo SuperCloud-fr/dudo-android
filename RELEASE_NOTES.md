@@ -1,3 +1,9 @@
+# Dudo 0.2.0 — bêta 45 : les liens ouvrent la table
+
+- **Partage avec lien** : SMS, mail, WhatsApp et le partage système envoient désormais `https://dudo.supercloud.fr/join/CODE` en plus du code. Le destinataire clique, la table s’ouvre.
+- **App Links Android** : une fois le domaine vérifié, un lien `https://dudo.supercloud.fr/join/CODE` ouvre Dudo directement, sans page intermédiaire — dans Chrome, depuis un SMS ou une app qui respecte les liens vérifiés. Firefox, lui, ne sait pas ouvrir les applications : il garde la page avec le code.
+- **Vérification** : la vérification Android se fait en réseau après installation (quelques minutes). La page `/join/CODE` reste le repli pour les téléphones sans l’app.
+
 # Dudo 0.2.0 — bêta 44 : une clé de signature stable
 
 - **Mises à jour sans désinstallation** : l'APK est désormais signé par la même clé à chaque publication. Jusqu'ici la CI générait une clé debug neuve à chaque build : Android refusait d'installer une bêta par-dessus la précédente et le téléphone restait silencieusement sur l'ancienne version — celle d'avant le schéma `dudo://`.

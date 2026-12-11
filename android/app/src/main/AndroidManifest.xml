@@ -38,6 +38,17 @@
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="dudo"/>
             </intent-filter>
+            <!-- App Links : https://dudo.supercloud.fr/join/ABC123 ouvre l'app
+                 directement, une fois le domaine vérifié via
+                 /.well-known/assetlinks.json. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https"/>
+                <data android:host="dudo.supercloud.fr"/>
+                <data android:pathPrefix="/join/"/>
+            </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
