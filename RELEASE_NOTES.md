@@ -1,3 +1,9 @@
+# Dudo 0.2.0 — bêta 47 : l'app dit qui elle est
+
+- **User-Agent signé Dudo** : l'app s'annonce désormais `Dudo/1 (Android)` sur la création de salon, les sondes de code, la sonde réseau et le WebSocket. Même identité côté iOS (`Dudo/1 (iOS)`).
+- **Aucun changement visible** : c'est une porte d'entrée pour le pare-feu Cloudflare, qui pourra écarter les scanners et les navigateurs sans toucher aux joueurs.
+- **À déployer avant la règle WAF** : les versions antérieures ne portent pas encore ce nom ; la règle ne sera activée qu'une fois cette bêta installée.
+
 # Dudo 0.2.0 — bêta 46 : le Vieux Mousse montre le jeu
 
 - **Mode découverte** : depuis l’accueil, une partie solo contre un seul bot, le Vieux Mousse, qui explique les règles une par une. Cartes contextuelles (bienvenue, tes dés, ouvrir les annonces, palifico, les trois choix) qui mettent la table en pause jusqu’à « Compris ».

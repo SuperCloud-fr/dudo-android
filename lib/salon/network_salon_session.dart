@@ -4,10 +4,16 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import 'salon_models.dart';
 import 'salon_system_strings.dart';
+
+/// Identité de l'app sur le réseau. Le WAF de la zone peut exiger ce préfixe
+/// (`Dudo/`) sur `/api/v1/*` pour écarter les scanners et les navigateurs ;
+/// le suffixe entre parenthèses n'est qu'informatif (logs, débogage).
+const String dudoUserAgent = 'Dudo/1 (Android)';
 
 /// Raised when the edge refuses a salon creation (429 + retry-after).
 class SalonRequestThrottled implements Exception {
@@ -327,7 +333,9 @@ class NetworkSalonSession extends SalonSession
   }
 
   Future<String?> _postSalonCode(String base, String host) async {
-    final client = HttpClient()..connectionTimeout = handshakeTimeout;
+    final client = HttpClient()
+      ..connectionTimeout = handshakeTimeout
+      ..userAgent = dudoUserAgent;
     try {
       // API v1 (2026-11): the Worker keeps /salons as a legacy alias; the
       // app speaks the versioned surface. A 429 carries retry-after.
@@ -503,7 +511,12 @@ class NetworkSalonSession extends SalonSession
     if (factory != null) {
       return factory(uri);
     }
-    return WebSocketChannel.connect(uri);
+    // The edge sees this handshake like any other request: send the app's
+    // name so a UA gate can let it through and drop generic scanners.
+    return IOWebSocketChannel.connect(
+      uri,
+      headers: const <String, dynamic>{'User-Agent': dudoUserAgent},
+    );
   }
 
   // ------------------------------------------------------------- contracts
@@ -1114,7 +1127,9 @@ class NetworkSalonSession extends SalonSession
   }
 
   Future<bool?> _httpSalonExists(String base) async {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 4)
+      ..userAgent = dudoUserAgent;
     try {
       final request = await client
           .getUrl(Uri.parse('$base/api/v1/salons/$code/state'))
@@ -1136,7 +1151,9 @@ class NetworkSalonSession extends SalonSession
   /// network reaches the Worker fine and the refusal came FROM the server
   /// (ghosted sockets, 429) — otherwise the flow is hijacked phone-side.
   Future<String> _healthProbe(String base) async {
-    final client = HttpClient()..connectionTimeout = const Duration(seconds: 6);
+    final client = HttpClient()
+      ..connectionTimeout = const Duration(seconds: 6)
+      ..userAgent = dudoUserAgent;
     try {
       final request = await client
           .getUrl(Uri.parse('$base/healthz'))
