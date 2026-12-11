@@ -24,11 +24,17 @@ côtés (`app_palette.dart` / `AppPalette.swift`) : bois, cuir, laiton, feutre,
 parchemin, sang, ivoire, accents d'équipage. Aucun travail de couleur, sauf
 écarts ponctuels introduits dans une vue.
 
-### Typographie — à unifier
+### Typographie — alignée
 
-Android centralise les rôles dans `AppTypography.textTheme()` ; iOS passe
-des tailles explicites (`AppFont.body(13/14/15/17…)`, `AppFont.label(8…13)`,
-`AppFont.display(30…62)`). Résultat : mêmes polices, échelle différente.
+Android centralise les rôles dans `AppTypography.textTheme()`. iOS utilise
+désormais la même échelle via `AppType` (`Sources/dudo/Theme/AppTypography.swift`) :
+`displayXL 62`, `displayL 54`, `displayM 38`, `displayS 28`,
+`screenTitle 25`, `cardTitle 21`, `subtitle 18`, `bodyLarge 17`, `body 15`,
+`bodySmall 13`, `labelLarge 13`, `label 11`, `labelSmall 10`, `caption 8`.
+
+Les tailles hors échelle restantes sont des cas locaux assumés (7-9 pt des
+sièges, chiffres de révélation, pastilles) : à traiter écran par écran si
+un écart visuel se voit.
 
 Échelle cible (à appliquer aux deux apps) :
 
@@ -153,8 +159,10 @@ table choisie.
   `dudo-ios/tool/generate_app_icon.ps1`).
 - Palettes : **alignées**.
 - Espacements/rayons : **alignés**.
-- Typographie : à unifier (échelle ci-dessus).
-- Écrans : écarts listés ci-dessus.
+- Typographie : **échelle commune en place** (`AppType` iOS, `textTheme`
+  Android) ; quelques tailles locales restent à traiter écran par écran.
+- Écrans : accueil, table, fil de chat et lobby hôte alignés ; setup, règles,
+  réglages et lobby invité restent au programme.
 
 ## 6. Recette d'un écran aligné
 
