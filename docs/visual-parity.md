@@ -95,9 +95,10 @@ l'accueil, une seule entrée réseau).
 
 ### Règles
 
-| Android | iOS | Écart |
-|---|---|---|
-| Hero + **showcase de dés**, sections **numérotées** avec disques laiton, cartes d'appel (paco, calza, palifico), exemple d'annonce illustré, puces de conversion, citation finale, CTA « Compris » | Cartes texte, exemple en citation, puces, lignes de conversion | iOS : numérotation, showcase, cartes d'appel, CTA à ajouter |
+Aligné : hero + showcase des dés, sections **numérotées** avec disques laiton,
+exemple d'annonce en citation, puces de conversion, citation finale et CTA
+« Compris ». Les cartes d'appel illustrées (paco/calza/palifico avec icônes)
+restent une finition possible.
 
 ### Réglages
 
