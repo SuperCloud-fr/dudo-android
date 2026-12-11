@@ -5,7 +5,8 @@ signée, publiée et conservée. Le point central : **on ne distribue qu'un APK
 `arm64-v8a`** (`android-arm64`). Aucun APK 32 bits ni x86 n'est produit ni
 conservé.
 
-Dernier chiffre connu : **19,9 Mo** par APK arm64 (bêta 40 à 42).
+Dernier chiffre connu : **19,9 Mo** par APK arm64 (bêta 42) ; compter une
+vingtaine de Mo selon les versions.
 
 ## 1. Ce qui est publié
 
@@ -14,14 +15,14 @@ Dernier chiffre connu : **19,9 Mo** par APK arm64 (bêta 40 à 42).
 | Fichier | `dudo-v0.2.0-beta.N.apk` |
 | ABI | `arm64-v8a` uniquement |
 | Application ID | `com.dudo.dudo` |
-| Version name | `0.2.0` (vient de `pubspec.yaml`, sans le suffixe bêta) |
+| Version name | celle de `pubspec.yaml` : `0.2.0-beta.N` (visible dans la fiche de l'app) |
 | Version code | l'entier après `+` dans `pubspec.yaml` |
-| Signature | clé de release fournie par la CI (secrets GitHub) |
+| Signature | clé de release stable fournie par la CI (secrets GitHub) |
 | Où | GitHub Releases du dépôt `SuperCloud-fr/dudo-android` |
 
-Le tag git reste `v0.2.0-beta.N` : c'est lui qui déclenche la release, mais le
-`versionName` Android ne contient pas `beta.N` (Flutter ne lit que
-`version:` de `pubspec.yaml`, par exemple `0.2.0+47`).
+Le tag git reste `v0.2.0-beta.N` : c'est lui qui déclenche la release.
+`pubspec.yaml` porte la même version, par exemple `0.2.0-beta.45+50` :
+Flutter en tire un `versionName` `0.2.0-beta.45` et un `versionCode` `50`.
 
 ## 2. Pourquoi arm64 seulement
 
@@ -77,30 +78,33 @@ Aucun `--split-per-abi` en CI : un seul fichier, nommé d'après le tag.
 | `DUDO_KEY_PASSWORD` | mot de passe de la clé |
 
 En CI, ces valeurs viennent des secrets GitHub (`DUDO_KEYSTORE_BASE64` puis les
-trois autres). En local, sans `DUDO_KEYSTORE`, Gradle retombe **sur la clé
-debug** : l'APK s'installe, mais il ne peut pas remplacer une version signée
-par la clé de release (Android refuse la mise à jour d'une signature
-différente). Une APK locale debug n'est donc pas un candidat de release.
+trois autres). Depuis la bêta 44, la clé est **stable** : les bêtas s'installent
+les unes par-dessus les autres sans désinstallation. En local, sans
+`DUDO_KEYSTORE`, Gradle retombe **sur la clé debug** : l'APK s'installe, mais il
+ne peut pas remplacer une version signée par la clé de release (Android refuse
+la mise à jour d'une signature différente). Une APK locale debug n'est donc pas
+un candidat de release.
 
 Le keystore n'est jamais committé.
 
 ## 5. Versionnement
 
-Dans `pubspec.yaml` :
+Dans `pubspec.yaml`, la version porte le tag et le code d'installation :
 
 ```yaml
-version: 0.2.0+47
-#        ^     ^
-#        |     versionCode Android (entier, doit strictement augmenter)
-#        versionName affiché
+version: 0.2.0-beta.45+50
+#        ^          ^  ^
+#        |          |  versionCode Android (entier, doit strictement augmenter)
+#        |          numéro de bêta, aligné sur le tag git
+#        versionName affiché dans la fiche de l'app
 ```
 
 Règles :
 
 - **incrémenter le `versionCode` à chaque envoi** (bêta comprise), sinon
   Android refuse l'installation par-dessus la précédente ;
-- le `versionName` reste `0.2.0` pendant la phase bêta ; les tags portent le
-  numéro de bêta ;
+- garder `versionName` et tag cohérents (`0.2.0-beta.45` ↔ `v0.2.0-beta.45`) :
+  c'est ce que le joueur lit dans les paramètres Android ;
 - ne jamais réutiliser un tag ni déplacer un tag existant.
 
 ## 6. Processus de release (pas à pas)
@@ -108,7 +112,7 @@ Règles :
 1. **Ouvrir ou retrouver l'issue** GitHub qui décrit le changement.
 2. **Valider le code** : `dart analyze lib test`, `flutter test` (et la suite du
    worker si l'API a bougé).
-3. **Bumper `pubspec.yaml`** : `0.2.0+N+1`.
+3. **Bumper `pubspec.yaml`** : `0.2.0-beta.N+<versionCode + 1>`.
 4. **Préfixer `RELEASE_NOTES.md`** avec le titre de la nouvelle version et les
    points visibles pour le joueur (français, accents corrects).
 5. **Committer** avec `fixes #N` dans le message (ASCII, pas d'accent) pour
