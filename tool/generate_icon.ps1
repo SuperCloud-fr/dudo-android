@@ -1,35 +1,31 @@
 $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Drawing
 
+# Icône Android : le perroquet paco de la marque (le même que l'icône iOS),
+# dans l'anneau de laiton sur le fond de taverne. Génère les mipmaps
+# classiques, le foreground des icônes adaptatives et le logo de splash.
+
 $Root = Resolve-Path (Join-Path $PSScriptRoot "..")
 $Res = Join-Path $Root "android\app\src\main\res"
 
-function New-RoundedPath([float]$x, [float]$y, [float]$w, [float]$h, [float]$r) {
-    $path = New-Object System.Drawing.Drawing2D.GraphicsPath
-    $d = $r * 2
-    $path.AddArc($x, $y, $d, $d, 180, 90)
-    $path.AddArc($x + $w - $d, $y, $d, $d, 270, 90)
-    $path.AddArc($x + $w - $d, $y + $h - $d, $d, $d, 0, 90)
-    $path.AddArc($x, $y + $h - $d, $d, $d, 90, 90)
-    $path.CloseFigure()
-    return $path
-}
+$Ink = [System.Drawing.Color]::FromArgb(255, 8, 6, 4)
+$Wood = [System.Drawing.Color]::FromArgb(255, 29, 19, 12)
+$Brass = [System.Drawing.Color]::FromArgb(255, 210, 162, 84)
+$BrassBright = [System.Drawing.Color]::FromArgb(255, 242, 206, 134)
+$Ivory = [System.Drawing.Color]::FromArgb(255, 244, 232, 207)
+$Pip = [System.Drawing.Color]::FromArgb(255, 36, 26, 18)
 
 function Draw-Background($g, [float]$s) {
     $rect = New-Object System.Drawing.RectangleF(0, 0, $s, $s)
-    $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        $rect,
-        [System.Drawing.Color]::FromArgb(255, 29, 19, 12),
-        [System.Drawing.Color]::FromArgb(255, 8, 6, 4),
-        45.0)
+    $bg = New-Object System.Drawing.Drawing2D.LinearGradientBrush($rect, $Wood, $Ink, 45.0)
     $g.FillRectangle($bg, $rect)
     $bg.Dispose()
 
-    $glowRect = New-Object System.Drawing.RectangleF(($s * 0.18), (-$s * 0.12), ($s * 0.9), ($s * 0.9))
+    $glowRect = New-Object System.Drawing.RectangleF(($s * 0.12), (-$s * 0.18), ($s * 1.0), ($s * 1.0))
     $glow = New-Object System.Drawing.Drawing2D.GraphicsPath
     $glow.AddEllipse($glowRect)
     $brush = New-Object System.Drawing.Drawing2D.PathGradientBrush($glow)
-    $brush.CenterColor = [System.Drawing.Color]::FromArgb(70, 255, 217, 138)
+    $brush.CenterColor = [System.Drawing.Color]::FromArgb(80, 255, 217, 138)
     $brush.SurroundColors = @([System.Drawing.Color]::FromArgb(0, 255, 217, 138))
     $g.FillPath($brush, $glow)
     $brush.Dispose()
@@ -38,64 +34,88 @@ function Draw-Background($g, [float]$s) {
 
 function Draw-Ring($g, [float]$cx, [float]$cy, [float]$radius, [float]$width) {
     $rect = New-Object System.Drawing.RectangleF(($cx - $radius), ($cy - $radius), ($radius * 2), ($radius * 2))
-    $outer = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(230, 210, 162, 84), $width)
+    $outer = New-Object System.Drawing.Pen($Brass, $width)
     $g.DrawEllipse($outer, $rect)
     $outer.Dispose()
-    $innerRect = New-Object System.Drawing.RectangleF(($cx - $radius + $width * 1.8), ($cy - $radius + $width * 1.8), (($radius - $width * 1.8) * 2), (($radius - $width * 1.8) * 2))
-    $inner = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(120, 242, 206, 134), [Math]::Max(1.0, $width * 0.35))
+
+    $innerRect = New-Object System.Drawing.RectangleF(
+        ($cx - $radius + $width * 1.9),
+        ($cy - $radius + $width * 1.9),
+        (($radius - $width * 1.9) * 2),
+        (($radius - $width * 1.9) * 2))
+    $inner = New-Object System.Drawing.Pen(
+        [System.Drawing.Color]::FromArgb(130, $BrassBright.R, $BrassBright.G, $BrassBright.B),
+        [Math]::Max(1.0, $width * 0.35))
     $g.DrawEllipse($inner, $innerRect)
     $inner.Dispose()
 }
 
-function Draw-Die($g, [float]$cx, [float]$cy, [float]$size) {
-    $state = $g.Save()
-    $g.TranslateTransform($cx, $cy)
-    $g.RotateTransform(-9.0)
+function Draw-Parrot($g, [float]$cx, [float]$cy, [float]$scale) {
+    # Silhouette signature du brief : tête, bec crochu, queue bifide.
+    $parrot = New-Object System.Drawing.Drawing2D.GraphicsPath
+    $parrot.StartFigure()
+    $parrot.AddBezier(1, -14, 4.2, -14, 6.8, -11.8, 7.2, -9.2)
+    $parrot.AddLine(7.2, -9.2, 12, -6.8)
+    $parrot.AddBezier(12, -6.8, 12.8, -5.6, 12.8, -5.6, 11.6, -4.8)
+    $parrot.AddLine(11.6, -4.8, 7.4, -4.2)
+    $parrot.AddBezier(7.4, -4.2, 8.6, -1, 8.6, -1, 8, 2)
+    $parrot.AddBezier(8, 2, 7.4, 5.6, 4.8, 8.2, 1.4, 9.2)
+    $parrot.AddLine(1.4, 9.2, -8.5, 16)
+    $parrot.AddLine(-8.5, 16, -4, 8.6)
+    $parrot.AddLine(-4, 8.6, -7, 14)
+    $parrot.AddLine(-7, 14, -2.6, 7.4)
+    $parrot.AddBezier(-2.6, 7.4, -4.4, 4.8, -4.9, 0.6, -4, -3.6)
+    $parrot.AddBezier(-4, -3.6, -3, -9.4, -0.6, -14, 1, -14)
+    $parrot.CloseFigure()
 
-    $half = $size / 2
-    $path = New-RoundedPath (-$half) (-$half) $size $size ($size * 0.19)
+    $matrix = New-Object System.Drawing.Drawing2D.Matrix(
+        [float]$scale, 0, 0, [float]$scale,
+        [float]($cx - 1.75 * $scale),
+        [float]($cy - 1.0 * $scale))
+    $parrot.Transform($matrix)
+    $matrix.Dispose()
 
-    $shadow = New-RoundedPath ((-$half) + $size * 0.025) ((-$half) + $size * 0.045) $size $size ($size * 0.19)
-    $g.FillPath((New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(80, 0, 0, 0))), $shadow)
-    $shadow.Dispose()
+    # Ombre portée.
+    $shadowMatrix = New-Object System.Drawing.Drawing2D.Matrix
+    $shadowMatrix.Translate([float]($scale * 0.45), [float]($scale * 0.65))
+    $parrotShadow = $parrot.Clone()
+    $parrotShadow.Transform($shadowMatrix)
+    $shadowMatrix.Dispose()
+    $shadowBrush = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(95, 0, 0, 0))
+    $g.FillPath($shadowBrush, $parrotShadow)
+    $shadowBrush.Dispose()
+    $parrotShadow.Dispose()
 
-    $bodyRect = New-Object System.Drawing.RectangleF(-$half, -$half, $size, $size)
-    $body = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        $bodyRect,
-        [System.Drawing.Color]::FromArgb(255, 246, 235, 211),
-        [System.Drawing.Color]::FromArgb(255, 210, 189, 153),
-        55.0)
-    $g.FillPath($body, $path)
-    $body.Dispose()
-    $edge = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 122, 99, 69), [Math]::Max(1.0, $size * 0.025))
-    $g.DrawPath($edge, $path)
-    $edge.Dispose()
+    # Ivoire légèrement ombré : volume gravé.
+    $ivoryFill = New-Object System.Drawing.Drawing2D.PathGradientBrush($parrot)
+    $ivoryFill.CenterColor = $Ivory
+    $ivoryFill.SurroundColors = @([System.Drawing.Color]::FromArgb(255, 216, 196, 161))
+    $g.FillPath($ivoryFill, $parrot)
+    $ivoryFill.Dispose()
 
-    # Five pips, the centre one is the red ace.
-    $offset = $size * 0.235
-    $pips = @(
-        @(-$offset, -$offset), @($offset, -$offset),
-        @(0, 0),
-        @(-$offset, $offset), @($offset, $offset)
-    )
-    $pipRadius = $size * 0.072
-    foreach ($pip in $pips) {
-        $px = [float]$pip[0]
-        $py = [float]$pip[1]
-        $isAce = ($px -eq 0 -and $py -eq 0)
-        $color = if ($isAce) {
-            [System.Drawing.Color]::FromArgb(255, 163, 52, 44)
-        } else {
-            [System.Drawing.Color]::FromArgb(255, 36, 26, 18)
-        }
-        $g.FillEllipse((New-Object System.Drawing.SolidBrush($color)), ($px - $pipRadius), ($py - $pipRadius), ($pipRadius * 2), ($pipRadius * 2))
-        if (-not $isAce) {
-            $g.FillEllipse((New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(45, 255, 255, 255))), ($px - $pipRadius * 0.5), ($py - $pipRadius * 0.55), ($pipRadius * 0.45), ($pipRadius * 0.45))
-        }
-    }
+    # Œil sombre et éclat de bougie.
+    $eyeX = $cx + (2.5 - 1.75) * $scale
+    $eyeY = $cy + (-9.0 - 1.0) * $scale
+    $eyeRadius = 1.9 * $scale
+    $eyeBrush = New-Object System.Drawing.SolidBrush($Pip)
+    $g.FillEllipse(
+        $eyeBrush,
+        [float]($eyeX - $eyeRadius),
+        [float]($eyeY - $eyeRadius),
+        [float]($eyeRadius * 2),
+        [float]($eyeRadius * 2))
+    $eyeBrush.Dispose()
 
-    $path.Dispose()
-    $g.Restore($state)
+    $glint = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(235, 255, 255, 255))
+    $glintRadius = 0.55 * $scale
+    $g.FillEllipse(
+        $glint,
+        [float]($eyeX - $glintRadius * 1.2),
+        [float]($eyeY - $glintRadius * 1.4),
+        [float]($glintRadius * 2),
+        [float]($glintRadius * 2))
+    $glint.Dispose()
+    $parrot.Dispose()
 }
 
 function New-Icon([int]$size, [bool]$withBackground, [bool]$round) {
@@ -113,11 +133,13 @@ function New-Icon([int]$size, [bool]$withBackground, [bool]$round) {
 
     if ($withBackground) { Draw-Background $g $size }
 
-    $ringRadius = if ($withBackground) { $size * 0.405 } else { $size * 0.315 }
-    $dieSize = if ($withBackground) { $size * 0.36 } else { $size * 0.28 }
     $center = $size / 2.0
-    Draw-Ring $g $center $center $ringRadius ($size * 0.032)
-    Draw-Die $g $center $center $dieSize
+    $ringRadius = if ($withBackground) { $size * 0.405 } else { $size * 0.315 }
+    $ringWidth = $size * $(if ($withBackground) { 0.030 } else { 0.045 })
+    Draw-Ring $g $center $center $ringRadius $ringWidth
+
+    $parrotScale = if ($withBackground) { $size * 0.62 / 30.0 } else { $size * 0.48 / 30.0 }
+    Draw-Parrot $g $center $center $parrotScale
 
     $g.Dispose()
     return $bmp
