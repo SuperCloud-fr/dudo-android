@@ -15,6 +15,12 @@ import 'salon_system_strings.dart';
 /// le suffixe entre parenthèses n'est qu'informatif (logs, débogage).
 const String dudoUserAgent = 'Dudo/1 (Android)';
 
+/// Dedicated client for WebSocket dials. `WebSocket.connect` *adds* the
+/// `User-Agent` header when one is passed in `headers`, which appends to
+/// dart:io's default (`Dart/x.y (dart:io), Dudo/...`) and breaks a prefix
+/// match at the edge. A custom client owns the header instead.
+final HttpClient _socketClient = HttpClient()..userAgent = dudoUserAgent;
+
 /// Raised when the edge refuses a salon creation (429 + retry-after).
 class SalonRequestThrottled implements Exception {
   SalonRequestThrottled(this.retryAfter);
@@ -515,7 +521,8 @@ class NetworkSalonSession extends SalonSession
     // name so a UA gate can let it through and drop generic scanners.
     return IOWebSocketChannel.connect(
       uri,
-      headers: const <String, dynamic>{'User-Agent': dudoUserAgent},
+      customClient: _socketClient,
+      connectTimeout: handshakeTimeout,
     );
   }
 

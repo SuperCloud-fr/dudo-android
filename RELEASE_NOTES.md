@@ -1,3 +1,8 @@
+# Dudo 0.2.0 — bêta 48 : le WebSocket dit le bon nom
+
+- **Correctif bêta 47** : la création de salon échouait avec « réseau indisponible ». `WebSocket.connect` ajoutait l'en-tête `User-Agent` au nom par défaut de Dart au lieu de le remplacer ; le pare-feu voyait `Dart/… , Dudo/1 (Android)` et refusait le handshake.
+- **Client dédié** : le WebSocket utilise désormais un `HttpClient` qui porte `Dudo/1 (Android)`, sans concaténation. Création et join refonctionnent avec la règle WAF active.
+
 # Dudo 0.2.0 — bêta 47 : l'app dit qui elle est
 
 - **User-Agent signé Dudo** : l'app s'annonce désormais `Dudo/1 (Android)` sur la création de salon, les sondes de code, la sonde réseau et le WebSocket. Même identité côté iOS (`Dudo/1 (iOS)`).
