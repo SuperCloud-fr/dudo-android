@@ -46,17 +46,17 @@ flutter build apk --debug
 # dépôt sur un lecteur ASCII temporaire le temps du build :
 powershell -ExecutionPolicy Bypass -File tool\build_release.ps1
 
-# APK séparés par ABI (plus légers pour la distribution) :
-powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 --split-per-abi
+# Build identique à la CI (APK arm64 seul) :
+powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 --target-platform android-arm64
 
 # Si le cache a été créé sous un autre lecteur (le script utilise X:) :
 powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 -Clean
 ```
 
-L'APK est écrit dans `build/app/outputs/flutter-apk/`. Le build universel
-release fait environ 46 Mo ; les APK par ABI font 14–18 Mo. La configuration
-`release` du template signe encore avec la clé debug : à remplacer par un
-keystore avant une publication Play Store.
+L'APK est écrit dans `build/app/outputs/flutter-apk/`. La release officielle
+est un **APK arm64 unique** d'environ 20 Mo : le build universel pèse ~46 Mo
+et les APK `--split-per-abi` ne sont pas distribués. Détail du processus :
+[`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
 Tests et analyse :
 
@@ -88,7 +88,7 @@ Ajoute `C:\tools\flutter\bin`, `C:\Android\Sdk\platform-tools` et `C:\Android\Sd
 
 Le workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) tourne sur GitHub Actions :
 
-- **push sur `main` et pull requests** : `flutter pub get`, `dart analyze`, `flutter test`, puis build de l'APK release ;
+- **push sur `main` et pull requests** : `flutter pub get`, `dart analyze`, `flutter test`, puis build de l'APK release arm64 ;
 - l'APK est publié comme artefact **`dudo-android-apk`** dans l'onglet Actions du run (conservation 14 jours) ;
 - **tag `v*`** : le même build attache l'APK à la GitHub Release, avec les notes générées.
 
@@ -97,7 +97,10 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-L'APK produit par la CI est signé avec la clé debug du template, comme le build local : parfait pour tester et partager, pas encore pour le Play Store.
+L'APK de la CI est signé par la clé de release (secrets GitHub) ; en local,
+sans keystore, il retombe sur la clé debug et ne peut pas remplacer une
+release. Process complet, arm64 et rétention des deux dernières releases :
+[`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
 **Cloudflare** : Workers Builds ne fournit ni Android SDK ni Gradle, donc il ne peut pas compiler l'APK. GitHub Actions s'en charge. Cloudflare pourra en revanche héberger le fichier (R2) ou servir la future API temps réel via un Worker.
 
