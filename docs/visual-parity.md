@@ -102,9 +102,11 @@ restent une finition possible.
 
 ### Réglages
 
-| Android | iOS | Écart |
-|---|---|---|
-| Cartes d'ambiance avec **aperçu de table**, lien confidentialité | Langue FR/EN, pastilles de palette, confidentialité, bloc version | iOS a la langue et la version ; Android n'a ni picker ni version. Décision : ajouter la langue à Android (déjà FR/EN) et un bloc version aux deux |
+Aligné sur Android : grand titre « L'ambiance » + accroche, **cartes d'ambiance
+avec aperçu miniature** (bois, feutre, cuir, dé ivoire), état « Sélectionnée /
+Choisir cette ambiance », confidentialité. La langue suit la langue du
+téléphone sur les deux apps (plus de sélecteur iOS). Le bloc version reste
+côté iOS ; à ajouter à Android ou retirer des deux.
 
 ### Table de jeu
 
@@ -163,8 +165,9 @@ le lobby hôte.
 - Espacements/rayons : **alignés**.
 - Typographie : **échelle commune en place** (`AppType` iOS, `textTheme`
   Android) ; quelques tailles locales restent à traiter écran par écran.
-- Écrans : accueil, table, fil de chat et lobby hôte alignés ; setup, règles,
-  réglages et lobby invité restent au programme.
+- Écrans : accueil, table, setup, règles, réglages, hub et lobby invité
+  alignés ; restent des finitions (cartes d'appel des règles, partage du lobby
+  hôte, emplacement du bloc version).
 
 ## 6. Recette d'un écran aligné
 
