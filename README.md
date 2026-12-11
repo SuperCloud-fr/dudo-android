@@ -14,6 +14,7 @@ Dudo est un jeu de dés de **Perudo pour Android**, écrit en Flutter : on y jou
 ## Ce qui est jouable
 
 - **1 joueur + 1 à 5 pirates IA**, 5 dés par joueur, dernière personne avec un dé gagne.
+- **Mode découverte** : une partie contre un seul bot, le Vieux Mousse, avec des cartes qui expliquent les règles une par une (gobelet, annonce, dudo, calza, palifico) et mettent la table en pause.
 - **Règles Perudo complètes** : as joker (paco), surenchères légales, aucune ouverture aux paco, dudo, calza optionnelle, palifico quand un pirate reste à un seul dé, perte de dé, élimination, manche suivante ouverte par le perdant.
 - **Salons multijoueurs en ligne** : jusqu'à 6 pirates, chacun sur son téléphone, code à six caractères partagé par SMS/WhatsApp/mail. L'hôte choisit le nombre **et la difficulté** des bots, puis arbitre les règles (relais `HostGameRelay`) ; les invités rejouent ses décisions en miroir. Les dés ne transitent jamais sur le réseau (chaque table en tire les mêmes depuis une graine partagée). Serveur : `https://dudo.supercloud.fr` (Worker API v1, voir `../worker`). Le partage envoie un lien `https://dudo.supercloud.fr/join/CODE` qui rouvre l'app via `dudo://join/CODE` (même schéma que sur iOS).
 - **Solidité du salon** : battement de cœur (ping/pong toutes les 20 s), reprise de siège à la reconnexion (rejoin en pleine partie), timeout de tour 60 s, fil de salon (chat libre, phrases prêtes à l'emploi, réactions), messages système qui expliquent les coupures.
