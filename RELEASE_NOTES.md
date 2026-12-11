@@ -1,3 +1,10 @@
+# Dudo 0.2.0 — bêta 49 : signaler et bloquer
+
+- **Chat plus sûr** : un appui long sur un message propose **Signaler** (spam, insulte, harcèlement, autre) et **Bloquer** son auteur. Les messages et réactions d’un joueur bloqué sont masqués, la liste survit aux relances, et un bandeau permet de gérer les déblocages.
+- **Côté serveur** : la commande `report` journalise l’identifiant du message et la raison (jamais le contenu), et la page publique `/regles-de-conduite` décrit les règles, le signalement, le blocage et le contact.
+- **Réglages** : lien « Règles de conduite » dans le chat et les réglages.
+- Disponible sur Android et iOS.
+
 # Dudo 0.2.0 — bêta 48 : le WebSocket dit le bon nom
 
 - **Correctif bêta 47** : la création de salon échouait avec « réseau indisponible ». `WebSocket.connect` ajoutait l'en-tête `User-Agent` au nom par défaut de Dart au lieu de le remplacer ; le pare-feu voyait `Dart/… , Dudo/1 (Android)` et refusait le handshake.
