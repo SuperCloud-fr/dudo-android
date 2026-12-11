@@ -117,7 +117,7 @@ class SettingsScreen extends StatelessWidget {
 class _PrivacyPolicyLink extends StatelessWidget {
   const _PrivacyPolicyLink();
 
-  static const policyUrl = 'https://dudo.supercloud.fr/politique-de-confidentialite';
+  static const privacyPolicyUrl = 'https://dudo.supercloud.fr/politique-de-confidentialite';
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +125,7 @@ class _PrivacyPolicyLink extends StatelessWidget {
     return Center(
       child: TextButton.icon(
         onPressed: () async {
-          final uri = Uri.parse(policyUrl);
+          final uri = Uri.parse(privacyPolicyUrl);
           if (await canLaunchUrl(uri)) {
             await launchUrl(uri, mode: LaunchMode.externalApplication);
           }

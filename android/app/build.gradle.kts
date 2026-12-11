@@ -52,6 +52,15 @@ android {
             } else {
                 signingConfigs.getByName("release")
             }
+            // R8 : requis par Play à partir de février 2027 (optimisation,
+            // shrinking, obfuscation). Les règles Flutter/plugins sont dans
+            // proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro"
+            )
         }
     }
 }
