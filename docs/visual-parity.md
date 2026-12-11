@@ -129,9 +129,10 @@ table choisie.
 
 ### Salon (créer / rejoindre / lobby)
 
-| Android | iOS | Écart |
-|---|---|---|
-| Hub → créer/rejoindre, lobby avec code, partages, bots, variantes, **fil complet**, barre de réactions | Accueil → créer/rejoindre direct, lobby avec code, partages, bots, variantes, fil limité à 10, réactions | Hub, longueur du fil, ordre des blocs à aligner |
+Hub aligné (iOS passe par « Salons multijoueurs », comme Android), fil complet
+dans le lobby (plus de limite à 10), et ordre guests aligné : joueurs →
+« la table arrive » → feed. Restent des finitions sur les cartes de partage et
+le lobby hôte.
 
 ### Chat / Journal / Découverte
 
