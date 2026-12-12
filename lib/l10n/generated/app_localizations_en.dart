@@ -229,7 +229,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gameWordDiceOfFace(int face) {
-    return 'dice of $face';
+    return 'dice showing $face';
   }
 
   @override
@@ -302,7 +302,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: 'dice',
       one: 'die',
     );
-    return '$_temp0 of $face';
+    return '$_temp0 showing $face';
   }
 
   @override
@@ -520,7 +520,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String revealWordDiceOfFace(int face) {
-    return 'dice of $face';
+    return 'dice showing $face';
   }
 
   @override
@@ -1215,8 +1215,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count dice of $face',
-      one: '$count die of $face',
+      other: '$count dice showing $face',
+      one: '$count die showing $face',
     );
     return '$_temp0';
   }
