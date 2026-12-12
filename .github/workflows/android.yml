@@ -106,7 +106,7 @@ jobs:
           retention-days: 30
 
   build-apk:
-    name: Test & build APK
+    name: Test & build APK/AAB
     needs: security
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -227,7 +227,38 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-      - name: Attach APK to release
+      # Play n'accepte que des App Bundles : même clé de release, même R8.
+      - name: Build release AAB (Play)
+        env:
+          DUDO_KEYSTORE: ${{ runner.temp }}/dudo-release.jks
+          DUDO_KEYSTORE_PASSWORD: ${{ secrets.DUDO_KEYSTORE_PASSWORD }}
+          DUDO_KEY_ALIAS: ${{ secrets.DUDO_KEY_ALIAS }}
+          DUDO_KEY_PASSWORD: ${{ secrets.DUDO_KEY_PASSWORD }}
+        run: flutter build appbundle --release
+
+      - name: Prepare AAB
+        id: prepare-aab
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            NAME="dudo-${GITHUB_REF_NAME}.aab"
+          else
+            SAFE_REF=$(echo "${GITHUB_REF_NAME}" | tr "/" "-")
+            NAME="dudo-${SAFE_REF}-${GITHUB_SHA::7}.aab"
+          fi
+          mkdir -p build/play
+          cp build/app/outputs/bundle/release/app-release.aab "build/play/${NAME}"
+          echo "aab_path=build/play/${NAME}" >> "$GITHUB_OUTPUT"
+          echo "aab_name=${NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: dudo-android-aab
+          path: ${{ steps.prepare-aab.outputs.aab_path }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach APK and AAB to release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
@@ -235,6 +266,8 @@ jobs:
           body_path: RELEASE_NOTES.md
           prerelease: ${{ contains(github.ref_name, '-') }}
           fail_on_unmatched_files: true
-          files: ${{ steps.prepare.outputs.apk_path }}
+          files: |
+            ${{ steps.prepare.outputs.apk_path }}
+            ${{ steps.prepare-aab.outputs.aab_path }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
