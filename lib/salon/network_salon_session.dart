@@ -601,13 +601,20 @@ class NetworkSalonSession extends SalonSession
   }
 
   @override
-  Future<void> sendReport(String clientId, String reason) async {
+  Future<void> sendReport(
+    String clientId,
+    String reason, {
+    String author = '',
+    String text = '',
+  }) async {
     if (clientId.isEmpty || _channel == null) return;
     if (!_spendChat()) return;
     _sendJson(<String, dynamic>{
       'type': 'report',
       'clientId': clientId,
       'reason': reason,
+      'author': author,
+      'text': text,
     });
   }
 

@@ -99,7 +99,12 @@ Future<void> showMessageActions(
     ),
   );
   if (reason == null || !context.mounted) return;
-  await session.sendReport(message.clientId ?? '', reason);
+  await session.sendReport(
+    message.clientId ?? '',
+    reason,
+    author: message.authorName,
+    text: message.body,
+  );
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(content: Text(l10n.salonReportSent)),
