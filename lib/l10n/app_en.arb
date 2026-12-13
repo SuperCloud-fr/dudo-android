@@ -240,7 +240,7 @@
   "trayDiceCount": "{count, plural, =1{{count} die} other{{count} dice}}",
   "@trayDiceCount": {"placeholders": {"count": {"type": "int"}}},
   "trayAcesPlain": "pacos without power",
-  "trayAcesWild": "pacos, masters of all faces",
+  "trayAcesWild": "pacos wild",
   "traySemantics": "Your dice: {hand}",
   "@traySemantics": {"placeholders": {"hand": {"type": "String"}}},
 

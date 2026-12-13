@@ -746,7 +746,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trayAcesPlain => 'pacos without power';
 
   @override
-  String get trayAcesWild => 'pacos, masters of all faces';
+  String get trayAcesWild => 'pacos wild';
 
   @override
   String traySemantics(String hand) {
