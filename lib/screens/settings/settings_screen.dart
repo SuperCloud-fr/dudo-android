@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -6,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/tavern_background.dart';
+import '../../debug/screenshot_studio_screen.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../../salon/widgets/message_actions.dart';
 
@@ -83,6 +85,32 @@ class SettingsScreen extends StatelessWidget {
                                           ),
                                     ),
                                   ),
+                                  if (kDebugMode) ...[
+                                    const SizedBox(height: 10),
+                                    TextButton.icon(
+                                      onPressed: () {
+                                        Navigator.of(context).push(
+                                          MaterialPageRoute<void>(
+                                            builder: (_) =>
+                                                const ScreenshotStudioScreen(),
+                                          ),
+                                        );
+                                      },
+                                      icon: const Icon(
+                                        Icons.camera_alt_outlined,
+                                        size: 16,
+                                      ),
+                                      label: Text(
+                                        'Studio de captures (DEBUG)',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelMedium
+                                            ?.copyWith(
+                                              color: AppColors.parchmentMuted,
+                                            ),
+                                      ),
+                                    ),
+                                  ],
                                   const SizedBox(height: 10),
                                 ],
                               ),

@@ -26,6 +26,7 @@ class PeekOverlay extends StatefulWidget {
     required this.onReady,
     this.onReveal,
     this.chatAction,
+    this.debugRevealed = false,
   });
 
   final int round;
@@ -37,6 +38,9 @@ class PeekOverlay extends StatefulWidget {
   final VoidCallback onReady;
   final VoidCallback? onReveal;
   final Widget? chatAction;
+
+  /// Studio de captures : lever le gobelet dès le premier rendu.
+  final bool debugRevealed;
 
   @override
   State<PeekOverlay> createState() => _PeekOverlayState();
@@ -51,13 +55,16 @@ class _PeekOverlayState extends State<PeekOverlay>
   @override
   void initState() {
     super.initState();
+    _revealed = widget.debugRevealed;
     _reveal = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 900),
     );
+    if (_revealed) _reveal.value = 1;
     // Shake the phone to mix the dice: the cup lifts, just like a real
     // table. Tapping the cup stays available as a fallback.
-    _shake = ShakeDetector(onShake: _liftCup)..start();
+    _shake = ShakeDetector(onShake: _liftCup);
+    if (!widget.debugRevealed) _shake.start();
   }
 
   @override

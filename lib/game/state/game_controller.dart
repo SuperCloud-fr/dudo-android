@@ -26,6 +26,7 @@ class GameController extends ChangeNotifier {
     this.enforceTurnTimeout = true,
     int? humanSeat,
     this.shuffleSeats = false,
+    this.humanName = 'Toi',
   }) : random = random ?? Random(),
        humanSeat =
            humanSeat ??
@@ -112,6 +113,10 @@ class GameController extends ChangeNotifier {
   /// changes from one game to the next. Network tables shuffle at the
   /// relay instead, where the salon-seat mapping lives.
   final bool shuffleSeats;
+
+  /// Nom du siège humain en solo (« Toi », ou « You » pour les captures
+  /// anglaises). Sans effet sur les tables réseau.
+  final String humanName;
 
   /// Seat the solo human gets when shuffled; zero otherwise.
   static int _defaultHumanSeat({
@@ -261,7 +266,7 @@ class GameController extends ChangeNotifier {
         players.add(
           Player(
             seat: seat,
-            name: 'Toi',
+            name: humanName,
             isHuman: true,
             sigil: 5,
             accent: 3,
