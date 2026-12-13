@@ -938,6 +938,12 @@ abstract class AppLocalizations {
   /// **'Tu gagnes un dé.'**
   String get revealWinYou;
 
+  /// No description provided for @revealSelfName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi'**
+  String get revealSelfName;
+
   /// No description provided for @revealWinPlayer.
   ///
   /// In fr, this message translates to:

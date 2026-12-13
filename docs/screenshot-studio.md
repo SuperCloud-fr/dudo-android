@@ -14,7 +14,7 @@ L'entrée n'existe pas en release (`kDebugMode`).
 - Langues : FR / EN (les deux par défaut).
 - Écrans : accueil, salons, nouvelle partie, règles, table (gobelet fermé),
   dés révélés, annonces, révélation.
-- Rendu : 360 × 640 logiques en **3×** → **1080 × 1920 px**, ratio 16:9
+- Rendu : 360 × 720 logiques en **3×** → **1080 × 2160 px**, ratio 2:1
   accepté par Play (limite 2:1).
 - Barre d'état factice 9:41.
 - La table est **figée** : graine fixe `20261212`, bots à une heure,
@@ -23,6 +23,19 @@ L'entrée n'existe pas en release (`kDebugMode`).
 
 Sortie : `dudo-captures-<date>.zip`, arborescence `<langue>/<écran>.png`,
 partagée via la feuille Android.
+
+## Sans téléphone : capture par test
+
+L'émulateur Android local est instable (WHPX/SwiftShader). La passe peut
+être produite directement par le moteur Flutter, avec les vraies polices :
+
+```
+flutter test test/screenshot_capture_test.dart
+```
+
+Écrit 16 PNG **1080 × 2160** dans `build/store-captures/<langue>/` et le
+ZIP `build/store-captures/dudo-android-captures.zip`. C'est cette passe
+qui alimente `business/store/screenshots/play/phone/`.
 
 ## Construire un APK debug
 

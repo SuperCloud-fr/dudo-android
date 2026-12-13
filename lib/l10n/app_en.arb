@@ -179,7 +179,7 @@
   "revealCapPlayer": "{name} already has five dice, the maximum. They can't gain another.",
   "@revealCapPlayer": {"placeholders": {"name": {"type": "String"}}},
   "revealWinYou": "You gain a die.",
-  "revealWinPlayer": "{name} gains a die.",
+  "revealSelfName": "You",  "revealWinPlayer": "{name} gains a die.",
   "@revealWinPlayer": {"placeholders": {"name": {"type": "String"}}},
   "revealYouLoseDie": "You lose a die.",
   "revealPlayerLoseDie": "{name} loses a die.",

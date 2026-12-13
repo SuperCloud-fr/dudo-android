@@ -552,6 +552,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get revealWinYou => 'Tu gagnes un dé.';
 
   @override
+  String get revealSelfName => 'Toi';
+
+  @override
   String revealWinPlayer(String name) {
     return '$name gagne un dé.';
   }

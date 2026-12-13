@@ -179,6 +179,7 @@
   "revealCapPlayer": "{name} a déjà cinq dés, le maximum. Impossible d'en gagner un de plus.",
   "@revealCapPlayer": {"placeholders": {"name": {"type": "String"}}},
   "revealWinYou": "Tu gagnes un dé.",
+  "revealSelfName": "Toi",
   "revealWinPlayer": "{name} gagne un dé.",
   "@revealWinPlayer": {"placeholders": {"name": {"type": "String"}}},
   "revealYouLoseDie": "Tu perds un dé.",

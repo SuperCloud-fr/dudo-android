@@ -494,7 +494,7 @@ class _DiceRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    player.isHuman ? 'Toi' : player.name,
+                    player.isHuman ? l10n.revealSelfName : player.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(
