@@ -40,6 +40,11 @@ class _ScreenshotStudioScreenState extends State<ScreenshotStudioScreen> {
   static const double _pixelRatio = 3;
   static const double _statusBar = 24;
 
+  /// Mode automatique (CI/émulateur) : ouvrir directement le studio dans
+  /// une build `--dart-define=DUDO_CAPTURE=true`, générer, sans feuille de
+  /// partage. Le ZIP reste dans le cache de l'app.
+  static const bool _auto = bool.fromEnvironment('DUDO_CAPTURE');
+
   final Set<String> _languages = {'fr', 'en'};
   final Set<_Shot> _shots = _Shot.values.toSet();
 
@@ -52,6 +57,16 @@ class _ScreenshotStudioScreenState extends State<ScreenshotStudioScreen> {
 
   bool get _canGenerate =>
       !_generating && _languages.isNotEmpty && _shots.isNotEmpty;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_auto) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _generate(share: false);
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -159,7 +174,7 @@ class _ScreenshotStudioScreenState extends State<ScreenshotStudioScreen> {
 
   // MARK: - Génération
 
-  Future<void> _generate() async {
+  Future<void> _generate({bool share = true}) async {
     setState(() {
       _generating = true;
       _error = null;
@@ -200,12 +215,16 @@ class _ScreenshotStudioScreenState extends State<ScreenshotStudioScreen> {
           .first;
       final file = File('${Directory.systemTemp.path}/dudo-captures-$stamp.zip');
       await file.writeAsBytes(zip, flush: true);
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path)],
-          text: 'Captures Dudo (${entries.length})',
-        ),
-      );
+      if (share) {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(file.path)],
+            text: 'Captures Dudo (${entries.length})',
+          ),
+        );
+      } else {
+        _progress = 'ZIP : ${file.path}';
+      }
     } catch (error) {
       setState(() => _error = '$error');
     } finally {

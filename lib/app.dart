@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/navigation.dart';
 import 'core/theme/app_palette.dart';
 import 'core/theme/app_theme.dart';
+import 'debug/screenshot_studio_screen.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'salon/salon_system_strings.dart';
 import 'screens/home/home_screen.dart';
@@ -37,7 +39,10 @@ class DudoApp extends StatelessWidget {
             GlobalWidgetsLocalizations.delegate,
             GlobalCupertinoLocalizations.delegate,
           ],
-          home: const HomeScreen(),
+          home: kDebugMode &&
+                  const bool.fromEnvironment('DUDO_CAPTURE')
+              ? const ScreenshotStudioScreen()
+              : const HomeScreen(),
           builder: (context, child) {
             // The salon session (no BuildContext) speaks the phone's
             // language through this once-per-frame snapshot.
