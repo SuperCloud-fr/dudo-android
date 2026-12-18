@@ -172,5 +172,6 @@ actions rondes de 44 pt (partage, SMS, mail, WhatsApp) + copie.
 - [ ] Mêmes tokens (couleurs, typo, espacements, rayons).
 - [ ] Même ordre de lecture et mêmes composants.
 - [ ] Même comportement à 1,3× de police et en mode « réduire les animations ».
-- [ ] Captures Android/iOS ajoutées à `docs/screenshots/` (et équivalent iOS).
+- [ ] Captures Android/iOS ajoutées (studio de captures, `docs/screenshot-studio.md` ;
+  les anciennes captures d'avant l'UGC sont dans `docs/archive/screenshots-2026-12/`).
 - [ ] Aucun texte tronqué sur un petit téléphone (360×640 Android, SE iOS).

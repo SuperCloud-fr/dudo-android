@@ -1,3 +1,13 @@
+# Dudo 0.2.0 — bêta 51 : anglais plus naturel et build Play
+
+- **Anglais** : les annonces se lisent « 6 dice showing 3 » (au lieu de « 6 dice of 3 »).
+- **Play** : la CI produit un App Bundle signé (AAB) en plus de l'APK.
+
+# Dudo 0.2.0 — bêta 50 : signalement enrichi
+
+- **Signalement** : le serveur conserve le texte visé, le pseudo de son auteur et l'IP de l'auteur (12 mois, journal d'audit), pour permettre une vraie modération. L'IP du signaleur n'est plus conservée.
+- **Modération** : un résumé quotidien des signalements part par e-mail à l'équipe.
+
 # Dudo 0.2.0 — bêta 49 : signaler et bloquer
 
 - **Chat plus sûr** : un appui long sur un message propose **Signaler** (spam, insulte, harcèlement, autre) et **Bloquer** son auteur. Les messages et réactions d’un joueur bloqué sont masqués, la liste survit aux relances, et un bandeau permet de gérer les déblocages.

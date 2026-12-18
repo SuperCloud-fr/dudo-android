@@ -3,13 +3,17 @@
 [![Android CI](https://github.com/SuperCloud-fr/dudo-android/actions/workflows/android.yml/badge.svg)](https://github.com/SuperCloud-fr/dudo-android/actions/workflows/android.yml)
 [![Dernière APK](https://img.shields.io/badge/APK-derni%C3%A8re%20release-E8A33B)](https://github.com/SuperCloud-fr/dudo-android/releases/latest)
 
-Dudo est un jeu de dés de **Perudo pour Android**, écrit en Flutter : on y joue **solo contre une équipe de pirates IA**, ou **en salon multijoueur en ligne** (jusqu'à 6 téléphones). Cinq dés, un gobelet, une table de taverne, et un équipage qui ment très bien. Le code est gardé côté plateforme aussi neutre que possible : ce dépôt livre Android, et le même `lib/` pourra servir de base à un dépôt iOS séparé.
+Dudo est un jeu de dés de **Perudo pour Android**, écrit en Flutter : on y joue **solo contre une équipe de pirates IA**, ou **en salon multijoueur en ligne** (jusqu'à 6 téléphones). Cinq dés, un gobelet, une table de taverne, et un équipage qui ment très bien. L'app iOS est un portage natif Swift/SwiftUI dans le dépôt `dudo-ios`, interopérable avec Android sur le même Worker.
 
 | Accueil | La table |
 |---|---|
-| <img src="docs/screenshots/home.png" width="260" alt="Écran d'accueil de Dudo" /> | <img src="docs/screenshots/table.png" width="260" alt="Table de jeu avec les paris" /> |
+| <img src="docs/archive/screenshots-2026-12/home.png" width="260" alt="Écran d'accueil de Dudo" /> | <img src="docs/archive/screenshots-2026-12/table.png" width="260" alt="Table de jeu avec les paris" /> |
 | **Ta main** | **La révélation** |
-| <img src="docs/screenshots/peek-dice.png" width="260" alt="Révélation des dés du joueur" /> | <img src="docs/screenshots/reveal.png" width="260" alt="Révélation d'un dudo" /> |
+| <img src="docs/archive/screenshots-2026-12/peek-dice.png" width="260" alt="Révélation des dés du joueur" /> | <img src="docs/archive/screenshots-2026-12/reveal.png" width="260" alt="Révélation d'un dudo" /> |
+
+> Captures d'avant l'UGC, gardées en archive. Les captures Play à jour sont
+> dans `business/store/screenshots/play/` et se régénèrent avec le studio
+> (`docs/screenshot-studio.md`).
 
 ## Ce qui est jouable
 
@@ -167,11 +171,9 @@ Taverne sombre et chaleureuse : bois, cuir, feutre vert, laiton, ivoire. **Alkat
 
 ## Suite possible
 
-- **Dépôt iOS** : réutiliser `lib/`, ajouter la cible iOS, vérifier safe areas, back-swipe et Reduce Motion.
 - **Troisième palette « corporate »** (#6) : la machine à ambiances est prête, la couleur cible est là.
-- **Variante « Salsa »** (#12) : moteur de règles extensible, la variante est du travail de `PerudoRules`.
 - **Pass-and-play** sur un seul téléphone.
-- statistiques persistantes, sons de dés, keystore de release pour le Play Store, `privacyVersion` (#13, bonus).
+- statistiques persistantes, sons de dés, `privacyVersion` (#13, bonus).
 
 ## Crédits
 
