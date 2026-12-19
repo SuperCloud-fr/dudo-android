@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'app.dart';
 import 'core/deep_links.dart';
 import 'core/navigation.dart';
+import 'core/player_name.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_palette.dart';
 import 'salon/blocked_players.dart';
@@ -14,6 +15,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await PaletteStore.restore();
   await BlockedPlayers.instance.restore();
+  await PlayerNameStore.restore();
   void applySystemChrome() {
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(

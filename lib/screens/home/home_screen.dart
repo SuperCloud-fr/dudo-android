@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/player_name.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/dice_face.dart';
@@ -106,12 +107,15 @@ class HomeScreen extends StatelessWidget {
                                 onPressed: () {
                                   Navigator.of(context).push(
                                     MaterialPageRoute<void>(
-                                      builder: (_) => const GameScreen(
-                                        config: GameConfig(
+                                      builder: (_) => GameScreen(
+                                        config: const GameConfig(
                                           opponentCount: 1,
                                           botNameOverride: 'Le Vieux Mousse',
                                         ),
                                         tutorial: true,
+                                        playerName: PlayerNameStore.displayName(
+                                          l10n.revealSelfName,
+                                        ),
                                       ),
                                     ),
                                   );

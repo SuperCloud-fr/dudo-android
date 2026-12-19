@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/player_name.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_typography.dart';
@@ -68,6 +69,8 @@ class SettingsScreen extends StatelessWidget {
                                     const SizedBox(height: 14),
                                   ],
                                   const SizedBox(height: 4),
+                                  const _PlayerNameField(),
+                                  const SizedBox(height: 10),
                                   const _PrivacyPolicyLink(),
                                   TextButton.icon(
                                     onPressed: openConductRules,
@@ -321,6 +324,88 @@ class _MiniDie extends StatelessWidget {
         size: 9,
         color: palette.ace,
       ),
+    );
+  }
+}
+
+/// Champ « Nom de pirate » : stocké localement, utilisé en solo et
+/// prérempli à la création / l'entrée d'un salon.
+class _PlayerNameField extends StatefulWidget {
+  const _PlayerNameField();
+
+  @override
+  State<_PlayerNameField> createState() => _PlayerNameFieldState();
+}
+
+class _PlayerNameFieldState extends State<_PlayerNameField> {
+  late final TextEditingController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TextEditingController(text: PlayerNameStore.name);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final border = OutlineInputBorder(
+      borderRadius: BorderRadius.circular(14),
+      borderSide: BorderSide(color: AppColors.brassDim.withValues(alpha: 0.6)),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          l10n.settingsPlayerNameTitle,
+          style: AppTypography.inscription(
+            size: 26,
+            color: AppColors.parchment,
+            letterSpacing: 1.2,
+          ),
+        ),
+        const SizedBox(height: 12),
+        TextField(
+          controller: _controller,
+          maxLength: PlayerNameStore.maxLength,
+          textCapitalization: TextCapitalization.words,
+          autocorrect: false,
+          style: Theme.of(
+            context,
+          ).textTheme.bodyLarge?.copyWith(color: AppColors.parchment),
+          cursorColor: AppColors.brass,
+          decoration: InputDecoration(
+            hintText: l10n.settingsPlayerNamePlaceholder,
+            counterText: '',
+            filled: true,
+            fillColor: AppColors.ink.withValues(alpha: 0.32),
+            contentPadding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 14,
+            ),
+            border: border,
+            enabledBorder: border,
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(14),
+              borderSide: BorderSide(color: AppColors.brass, width: 1.4),
+            ),
+          ),
+          onChanged: PlayerNameStore.save,
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l10n.settingsPlayerNameHint,
+          style: Theme.of(
+            context,
+          ).textTheme.bodySmall?.copyWith(color: AppColors.parchmentMuted),
+        ),
+      ],
     );
   }
 }

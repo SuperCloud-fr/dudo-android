@@ -17,6 +17,9 @@
   "lookPick": "Choisir cette ambiance",
 
   "settingsPrivacyPolicy": "Lire la politique de confidentialité",
+  "settingsPlayerNameTitle": "Nom de pirate",
+  "settingsPlayerNameHint": "Utilisé contre les pirates IA et proposé pour les salons (14 caractères). Vide : « Toi ».",
+  "settingsPlayerNamePlaceholder": "Toi",
 
   "commonCancel": "Annuler l'action",
 

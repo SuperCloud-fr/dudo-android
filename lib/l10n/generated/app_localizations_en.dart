@@ -59,6 +59,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPrivacyPolicy => 'Read the privacy policy';
 
   @override
+  String get settingsPlayerNameTitle => 'Pirate name';
+
+  @override
+  String get settingsPlayerNameHint =>
+      'Used against AI pirates and suggested for salons (14 characters). Empty: \"You\".';
+
+  @override
+  String get settingsPlayerNamePlaceholder => 'You';
+
+  @override
   String get commonCancel => 'Cancel action';
 
   @override

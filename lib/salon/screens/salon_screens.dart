@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../core/player_name.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/ornaments.dart';
@@ -127,7 +128,11 @@ class _CreateSalonScreenState extends State<CreateSalonScreen> {
   @override
   void initState() {
     super.initState();
-    _name = TextEditingController(text: widget.session.myName);
+    _name = TextEditingController(
+      text: PlayerNameStore.name.isEmpty
+          ? widget.session.myName
+          : PlayerNameStore.name,
+    );
   }
 
   @override
@@ -202,6 +207,7 @@ class _CreateSalonScreenState extends State<CreateSalonScreen> {
                         final name = _name.text.trim().isEmpty
                             ? l10n.salonDefaultName
                             : _name.text.trim();
+                        await PlayerNameStore.save(name);
                         await widget.session.createSalon(name, _bots);
                         if (!context.mounted) return;
                         if (widget.session.code.isEmpty ||
@@ -256,7 +262,9 @@ class _JoinSalonScreenState extends State<JoinSalonScreen> {
   void initState() {
     super.initState();
     _code = TextEditingController(text: widget.initialCode ?? '');
-    _name = TextEditingController(text: 'Mousse');
+    _name = TextEditingController(
+      text: PlayerNameStore.name.isEmpty ? 'Mousse' : PlayerNameStore.name,
+    );
   }
 
   @override
@@ -347,6 +355,7 @@ class _JoinSalonScreenState extends State<JoinSalonScreen> {
                           expand: true,
                           onPressed: _canJoin
                               ? () async {
+                                  await PlayerNameStore.save(_name.text.trim());
                                   final result = await widget.session.joinSalon(
                                     _code.text,
                                     _name.text.trim(),

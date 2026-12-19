@@ -17,6 +17,9 @@
   "lookPick": "Choose this ambience",
 
   "settingsPrivacyPolicy": "Read the privacy policy",
+  "settingsPlayerNameTitle": "Pirate name",
+  "settingsPlayerNameHint": "Used against AI pirates and suggested for salons (14 characters). Empty: \"You\".",
+  "settingsPlayerNamePlaceholder": "You",
 
   "commonCancel": "Cancel action",
 

@@ -194,6 +194,24 @@ abstract class AppLocalizations {
   /// **'Lire la politique de confidentialité'**
   String get settingsPrivacyPolicy;
 
+  /// No description provided for @settingsPlayerNameTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de pirate'**
+  String get settingsPlayerNameTitle;
+
+  /// No description provided for @settingsPlayerNameHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisé contre les pirates IA et proposé pour les salons (14 caractères). Vide : « Toi ».'**
+  String get settingsPlayerNameHint;
+
+  /// No description provided for @settingsPlayerNamePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toi'**
+  String get settingsPlayerNamePlaceholder;
+
   /// No description provided for @commonCancel.
   ///
   /// In fr, this message translates to:

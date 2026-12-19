@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../core/player_name.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_typography.dart';
 import '../../core/widgets/ornaments.dart';
@@ -35,6 +36,7 @@ class _SetupScreenState extends State<SetupScreen> {
   }
 
   void _start() {
+    final l10n = AppLocalizations.of(context)!;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
         builder: (_) => GameScreen(
@@ -45,6 +47,7 @@ class _SetupScreenState extends State<SetupScreen> {
             salsaEnabled: _salsa,
             mysteryCupEnabled: _mysteryCup,
           ),
+          playerName: PlayerNameStore.displayName(l10n.revealSelfName),
         ),
       ),
     );
@@ -279,10 +282,10 @@ class _CrewSizeCard extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const _CrewAvatar(
+                _CrewAvatar(
                   sigil: 5,
                   accent: 3,
-                  name: 'Toi',
+                  name: PlayerNameStore.displayName(l10n.revealSelfName),
                   selected: true,
                 ),
                 for (var index = 0; index < crew.length; index++)

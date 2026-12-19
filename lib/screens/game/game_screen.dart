@@ -39,6 +39,7 @@ class GameScreen extends StatefulWidget {
     this.controller,
     this.salonSession,
     this.tutorial = false,
+    this.playerName,
   });
 
   final GameConfig config;
@@ -47,6 +48,9 @@ class GameScreen extends StatefulWidget {
 
   /// Mode découverte : un seul bot maître de taverne et ses cartes.
   final bool tutorial;
+
+  /// Nom du siège humain en solo (Réglages → Nom de pirate).
+  final String? playerName;
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -74,6 +78,7 @@ class _GameScreenState extends State<GameScreen> {
         GameController(
           config: widget.config,
           shuffleSeats: !widget.tutorial,
+          humanName: widget.playerName ?? 'Toi',
         );
     _lastPhase = _controller.phase;
     _tutorialRound = _controller.round;
