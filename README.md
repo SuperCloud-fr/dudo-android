@@ -15,6 +15,11 @@ Dudo est un jeu de dés de **Perudo pour Android**, écrit en Flutter : on y jou
 > dans `business/store/screenshots/play/` et se régénèrent avec le studio
 > (`docs/screenshot-studio.md`).
 
+## Contexte agent
+
+Mémoire de travail, décisions et procédures vérifiées : [`AGENTS.md`](AGENTS.md)
+et [`.agents/`](.agents/) (copie de la mémoire du workspace, versionnée ici).
+
 ## Ce qui est jouable
 
 - **1 joueur + 1 à 5 pirates IA**, 5 dés par joueur, dernière personne avec un dé gagne.
@@ -44,19 +49,19 @@ flutter run
 Builds :
 
 ```powershell
-flutter build apk --debug
-
-# Sur ce poste Windows au chemin accentué, le build release direct échoue
-# (gen_snapshot ne lit pas app.dill sous un chemin utilisateur accentué). Le script mappe le
-# dépôt sur un lecteur ASCII temporaire le temps du build :
-powershell -ExecutionPolicy Bypass -File tool\build_release.ps1
-
-# Build identique à la CI (APK arm64 seul) :
-powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 --target-platform android-arm64
-
-# Si le cache a été créé sous un autre lecteur (le script utilise X:) :
-powershell -ExecutionPolicy Bypass -File tool\build_release.ps1 -Clean
+# Chemin accentué : jonction ASCII + cache Pub dans temp/ (non suivi)
+cmd /c mklink /J C:\dudo-android "C:\Users\Clément Vuillermoz\Documents\GitHub\dudo\android"
+cd C:\dudo-android
+$env:PUB_CACHE = "C:\dudo-android\temp\pub-cache"
+$env:Path = "C:\tools\flutter\bin;C:\tools\flutter\bin\cache\dart-sdk\bin;" + $env:Path
+flutter pub get
+flutter build apk --release --target-platform android-arm64
 ```
+
+Procédure complète, copie de l'APK vers `Downloads` et dépannage :
+[`.agents/workflows/android.md`](.agents/workflows/android.md). Le script
+historique `tool\build_release.ps1` (mappage sur un lecteur `X:`) existe
+toujours ; la jonction + `temp/` est la procédure vérifiée le 2026-12-19.
 
 L'APK est écrit dans `build/app/outputs/flutter-apk/`. La release officielle
 est un **APK arm64 unique** d'environ 20 Mo : le build universel pèse ~46 Mo
@@ -85,27 +90,36 @@ La toolchain de développement a été installée hors du profil utilisateur pou
 - Flutter : `C:\tools\flutter`
 - Android SDK : `C:\Android\Sdk`
 - JDK : `C:\Program Files\Java\jdk-17.0.1`
-- Cache Pub : `C:\tools\pub-cache`
+- Cache Pub : `temp/pub-cache` du dépôt via la jonction `C:\dudo-android` (ignoré par git)
 
 Ajoute `C:\tools\flutter\bin`, `C:\Android\Sdk\platform-tools` et `C:\Android\Sdk\emulator` au `PATH` pour retrouver `flutter` et `adb`.
 
 ### CI et releases
 
-Le workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) tourne sur GitHub Actions :
+Le workflow [`.github/workflows/android.yml`](.github/workflows/android.yml) ne tourne
+**que sur tag `v*` ou à la main** (`workflow_dispatch`) : les minutes GitHub Actions
+sont un budget protégé, ne pousser un tag que sur demande explicite.
 
-- **push sur `main` et pull requests** : `flutter pub get`, `dart analyze`, `flutter test`, puis build de l'APK release arm64 ;
-- l'APK est publié comme artefact **`dudo-android-apk`** dans l'onglet Actions du run (conservation 14 jours) ;
-- **tag `v*`** : le même build attache l'APK à la GitHub Release, avec les notes générées.
+- **tag `v*`** : `security` (gitleaks, osv, semgrep), puis `build-apk` :
+  `dart analyze`, `flutter test`, build de l'APK release arm64 et de l'**AAB
+  signé** (Play), attachés à la GitHub Release avec `RELEASE_NOTES.md`.
+  Artefacts : `dudo-android-apk`, `dudo-android-aab`.
+- **`workflow_dispatch` avec `debug_apk=true`** : seul le job `debug-apk`
+  s'exécute et produit l'artefact `dudo-android-debug` (`app-debug.apk`, debug,
+  studio de captures accessible en Réglages).
+- Un push sur `main` ne déclenche rien.
 
 ```powershell
-git tag v0.1.0
-git push origin v0.1.0
+# Sur demande explicite uniquement : un tag = un run CI + une release
+git tag v0.2.0-beta.N
+git push origin v0.2.0-beta.N
 ```
 
 L'APK de la CI est signé par la clé de release (secrets GitHub) ; en local,
 sans keystore, il retombe sur la clé debug et ne peut pas remplacer une
-release. Process complet, arm64 et rétention des deux dernières releases :
-[`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
+release. Détail des déclencheurs, jobs et budget :
+[`.agents/workflows/ci.md`](.agents/workflows/ci.md). Process complet, arm64
+et rétention : [`docs/RELEASE_ANDROID.md`](docs/RELEASE_ANDROID.md).
 
 **Cloudflare** : Workers Builds ne fournit ni Android SDK ni Gradle, donc il ne peut pas compiler l'APK. GitHub Actions s'en charge. Cloudflare pourra en revanche héberger le fichier (R2) ou servir la future API temps réel via un Worker.
 

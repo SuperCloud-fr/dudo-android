@@ -58,3 +58,6 @@ lib/l10n/generated/
 # lives in the separate dudo-ios repo (SwiftUI), so this folder is not
 # part of this project.
 /ios/
+
+# Locaux non suivis : cache Pub et brouillons de build (chemin ASCII via jonction)
+temp/
