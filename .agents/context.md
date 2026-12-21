@@ -53,7 +53,7 @@ copiés depuis/vers les quatre dépôts.
 |---|---|---|
 | Android | `dart analyze` puis `flutter test` | 140 tests verts, 2026-12-19 |
 | iOS logique | `cd ~/dudo-ios/DudoKit && swift test` (WSL) | 93 tests verts, 2026-12-12 |
-| iOS build | `xtool dev build` (WSL) | build vert, 2026-12-19 |
+| iOS build | `xtool dev build` (WSL) | build vert et installation iPhone OK, 2026-12-21 (beta.5) |
 | Worker | `node node_modules/typescript/bin/tsc --noEmit` puis `node node_modules/vitest/vitest.mjs run` | 8 fichiers, 97 tests verts, 2026-12-12 |
 | CI iOS macOS | `ios-build.yml` (build non signé) | run 49007706607 vert, 2026-12-12 |
 
@@ -77,7 +77,7 @@ Les commandes complètes (chemins, contournements Windows) sont dans
 | Blocage | Impact | Reprise |
 |---|---|---|
 | **Aucun compte Apple Developer** (issue `dudo-ios#3`) | Signature App Store, TestFlight, App Store Connect impossibles. Build macOS non signé seulement | À la création du compte : certificat Apple Distribution, profil, 7 secrets, archive |
-| **Serveur Anisette xtool indisponible** (2026-12-19, `https://mac-ani.jkcoxson.com` 502/timeout) | Installation sur l'iPhone impossible avec xtool 2.0.0-beta.4 | Attendre la prochaine release de xtool (décision 2026-12-20) |
+| **Serveur Anisette xtool indisponible** (2026-12-19, `mac-ani.jkcoxson.com` 502/timeout) | Installation sur l'iPhone impossible avec xtool 2.0.0-beta.4 | **Résolu le 2026-12-21** : xtool 2.0.0-beta.5 (défaut `ani.sidestore.io`) et toolchain Swift dans le `PATH` ; app réinstallée sur l'iPhone |
 | **Type de compte Play inconnu** | Test fermé 12 testeurs / 14 jours peut-être obligatoire | Vérifier dans Play Console |
 | **AAB bêta 51 antérieur aux captures Play** | Décalage possible fiche/AAB | Décider le tag bêta 52 avant import Play |
 

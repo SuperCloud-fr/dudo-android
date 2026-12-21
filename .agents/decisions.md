@@ -23,7 +23,8 @@ ajouter une nouvelle qui la remplace explicitement.
 | D-013 | 2026-12-12 | **AAB signé en CI** en plus de l'APK, attaché à la release | Play n'accepte que les App Bundles |
 | D-014 | 2026-12-13 | **iOS bloqué** tant qu'aucun compte Apple Developer n'existe (issue `dudo-ios#3`) | Pas de certificat, ni profil, ni TestFlight, ni App Store Connect |
 | D-015 | 2026-12-19 | **Nom de pirate dans Réglages** (clé `dudo.pirateName`, 14 caractères max, vide = « Toi »/« You ») | Utilisé en solo et prérempli pour créer/rejoindre un salon ; Android persiste désormais le nom |
-| D-016 | 2026-12-19 | **Anisette** : ne pas chercher de contournement, attendre la prochaine release de xtool | Le serveur externe `mac-ani.jkcoxson.com` est hors service (502/timeout) |
+| D-016 | 2026-12-19 | **Anisette** : ne pas chercher de contournement, attendre la prochaine release de xtool (remplacée par D-020) | Le serveur externe `mac-ani.jkcoxson.com` est hors service (502/timeout) |
 | D-017 | 2026-12-20 | **Mémoire opérationnelle** : `AGENTS.md` + `.agents/` à la racine et **copiés dans chaque dépôt** | La racine n'est pas un dépôt git ; chaque dépôt reste autoportant |
 | D-018 | 2026-12-20 | **Nettoyage local** : caches `C:\pub-cache` et `C:\tools\pub-cache` supprimés ; `android/temp/` non suivi pour le cache Pub et les brouillons ; `dudo-build/` et `_archive/` supprimés | Vérifié sans information unique avant suppression |
 | D-019 | 2026-12-20 | **Bêta 52 avant envoi Play** : `À CONFIRMER (2026-12-20)` | `main` contient des correctifs post-bêta 51 absents de l'AAB ; les captures les montrent |
+| D-020 | 2026-12-21 | **xtool 2.0.0-beta.5 minimum** (défaut Anisette `ani.sidestore.io`, surcharge `XTL_OMNISETTE_URL`), toolchain Swift complet dans le `PATH`, build avant de demander l'iPhone, révocation du certificat en cas de 409 profils | RETEX Khloris `ios/docs/audits/2026-12-21-xtool-anisette-provisioning.md` ; installation Dudo vérifiée sur l'iPhone le 2026-12-21 |
