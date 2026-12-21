@@ -67,8 +67,8 @@ Les commandes complètes (chemins, contournements Windows) sont dans
   (libellé « pacos wild », nom « You » dans la révélation, studio de
   captures, nom de pirate dans Réglages). Un tag `v0.2.0-beta.52` est à
   décider avant l'envoi Play pour que l'AAB corresponde aux captures.
-- **iOS** : dernière release testée sur appareil avant le blocage actuel ;
-  pas de tag `ios-v*` à ce jour.
+- **iOS** : nom de pirate dans Réglages validé sur l'iPhone le 2026-12-21
+  (solo, salons, défaut Toi/You). Pas de tag `ios-v*` à ce jour.
 - **Worker** : déployé (`dudo.supercloud.fr`), dernier déploiement manuel
   validé le 2026-12-12. D1 `audit_events` vidée le 2026-12-12 (0 ligne).
 
