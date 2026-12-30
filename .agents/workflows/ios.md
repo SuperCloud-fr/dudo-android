@@ -19,6 +19,10 @@ et `khloris/ios/docs/install-iphone.md`.
   ```
 
 - Le relais usbmuxd WSL : `export USBMUXD_SOCKET_ADDRESS=172.31.0.1:27016`.
+- Compte Apple gratuit : certificat et profil de développement valables
+  **7 jours** (profil `XTL profile ...` expiré constaté le 2026-12-30 après
+  création le 2026-12-21) ; relancer `xtool dev run` pour re-signer et
+  réinstaller. L'app reste installable par ce biais sans compte payant.
 - Ne pas utiliser les anciens binaires de `~/xtool-backup` (ils réclament
   `Xcode.xip`).
 
@@ -76,7 +80,7 @@ Dernier résultat connu : 93 tests verts (2026-12-12). La CI Linux utilise
 | `DecodingError keyNotFound "X-Apple-I-MD-M"` | Serveur Anisette renvoie des en-têtes incomplets | Idem : beta.5+ / autre serveur via `XTL_OMNISETTE_URL` |
 | `no such module 'PackageDescription'` | Shims swiftly au lieu du toolchain complet | Exporter `PATH=/home/clem/.local/share/swiftly/toolchains/6.4.1/usr/bin:$PATH` |
 | `409 Multiple profiles found with the name 'XTL profile …'` | Profils en double laissés par des tentatives échouées (compte gratuit) | `xtool ds certificates list`, puis `xtool ds certificates revoke <id> --yes`, puis relancer `xtool dev run` (xtool recrée certificat et profil) |
-| `There are no current IOS devices on this team matching the provided device IDs` | API Apple ne voit pas l'appareil ou session dégradée | Vérifier `idevice_id -l`, `xtool auth status`, réessayer |
+| `409 There are no current IOS devices on this team matching the provided device IDs` | L'API Apple ne voit pas encore l'appareil au moment de créer le profil (ou session dégradée) | Vérifier `idevice_id -l`, puis **relancer la même commande** : le 2e passage suffit (constaté le 2026-12-30, comme dans Khloris). Vérifier `xtool auth status` si cela persiste |
 | Message demandant `Xcode.xip` | Ancien binaire (`~/xtool-backup` ou build `main` 1.x) | Rester sur la release 2.0.0-beta.5 dans `/usr/local/bin/xtool` |
 | `Waiting for device to be connected…` | `xtool dev` sans `--usb --udid` | Utiliser la commande complète de l'étape 3 |
 
