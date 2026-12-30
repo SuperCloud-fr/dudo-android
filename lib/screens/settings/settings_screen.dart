@@ -35,7 +35,7 @@ class SettingsScreen extends StatelessWidget {
                       height: constraints.maxHeight,
                       child: Column(
                         children: [
-                          _topBar(context, l10n.settingsTitle),
+                          _topBar(context),
                           Expanded(
                             child: SingleChildScrollView(
                               padding: const EdgeInsets.fromLTRB(20, 10, 20, 28),
@@ -43,11 +43,22 @@ class SettingsScreen extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
                                   Text(
-                                    l10n.settingsAmbienceTitle,
+                                    l10n.settingsTitle,
                                     style: AppTypography.inscription(
                                       size: 30,
                                       color: AppColors.parchment,
                                       letterSpacing: 1.6,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 20),
+                                  const _PlayerNameField(),
+                                  const SizedBox(height: 22),
+                                  Text(
+                                    l10n.settingsAmbienceTitle,
+                                    style: AppTypography.inscription(
+                                      size: 25,
+                                      color: AppColors.parchment,
+                                      letterSpacing: 1.2,
                                     ),
                                   ),
                                   const SizedBox(height: 8),
@@ -69,8 +80,6 @@ class SettingsScreen extends StatelessWidget {
                                     const SizedBox(height: 14),
                                   ],
                                   const SizedBox(height: 4),
-                                  const _PlayerNameField(),
-                                  const SizedBox(height: 10),
                                   const _PrivacyPolicyLink(),
                                   TextButton.icon(
                                     onPressed: openConductRules,
@@ -132,7 +141,7 @@ class SettingsScreen extends StatelessWidget {
     );
   }
 
-  Widget _topBar(BuildContext context, String title) {
+  Widget _topBar(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
       child: Row(
@@ -142,17 +151,7 @@ class SettingsScreen extends StatelessWidget {
             icon: const Icon(Icons.arrow_back, size: 22),
             color: AppColors.parchment,
           ),
-          Expanded(
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: AppColors.brass,
-                letterSpacing: 2.4,
-              ),
-            ),
-          ),
-          const SizedBox(width: 48),
+          const Spacer(),
         ],
       ),
     );
@@ -365,7 +364,7 @@ class _PlayerNameFieldState extends State<_PlayerNameField> {
         Text(
           l10n.settingsPlayerNameTitle,
           style: AppTypography.inscription(
-            size: 26,
+            size: 25,
             color: AppColors.parchment,
             letterSpacing: 1.2,
           ),
